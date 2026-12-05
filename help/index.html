@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Help Center · Athkari Premium · مركز المساعدة</title>
+<meta name="description" content="Dynamic searchable How-To Help Center for Athkari Premium (EN & AR): Prayer Times, Qibla, Quran, Dhikr, The Consultant AI, Purple Tools, Computer Hands, API Keys, Privacy & Backups.">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbf8f2; --surface: #ffffff; --ink: #14161f; --soft: #3c4152; --line: #e7e1d4;
+    --accent: #0f5c4a; --accent-ink: #ffffff; --accent-soft: rgba(15, 92, 74, 0.09);
+    --gold: #8a6416; --chip: #f2ede1;
+    --violet: #6d28d9; --violet-soft: rgba(109, 40, 217, 0.09);
+    --mark-bg: #fde68a; --mark-ink: #14161f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1114; --surface: #151b20; --ink: #f2efe8; --soft: #c9c5bb; --line: #263038;
+      --accent: #5fd0b0; --accent-ink: #06231c; --accent-soft: rgba(95, 208, 176, 0.13);
+      --gold: #e2bd6b; --chip: #1c2429;
+      --violet: #c084fc; --violet-soft: rgba(192, 132, 252, 0.14);
+      --mark-bg: rgba(226, 189, 107, 0.32); --mark-ink: #fff8e7;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; accent-color: var(--accent); }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Inter", system-ui, sans-serif; }
+  html[lang="ar"] body { font-family: "Noto Naskh Arabic", "Geeza Pro", serif; font-size: 17px; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 90%, transparent);
+           backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .navlink { text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: var(--soft); }
+  .navlink:hover, .navlink[aria-current="page"] { background: var(--chip); color: var(--ink); }
+  .lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+          padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+
+  .hero { padding: 48px 0 28px; max-width: 820px; }
+  h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(30px, 5vw, 48px); line-height: 1.12; margin: 0 0 12px; }
+  html[lang="ar"] h1, html[lang="ar"] h2 { font-family: "Noto Naskh Arabic", serif; line-height: 1.35; }
+  .lead { font-size: 17.5px; color: var(--soft); margin: 0 0 24px; }
+
+  /* Dynamic search box */
+  .search-shell { position: relative; max-width: 760px; }
+  .search-row { display: flex; align-items: center; gap: 10px; background: var(--surface);
+                border: 1.5px solid var(--line); border-radius: 16px; padding: 6px 14px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); }
+  .search-row:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .search-ico { font-size: 18px; opacity: .75; flex-shrink: 0; }
+  #q { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--ink); font: inherit;
+       font-size: 16px; padding: 9px 4px; outline: none; }
+  #q::placeholder { color: var(--soft); opacity: .75; }
+  .clear-btn { border: 0; background: var(--chip); color: var(--ink); border-radius: 999px; width: 28px; height: 28px;
+               display: none; place-items: center; cursor: pointer; font-size: 14px; flex-shrink: 0; }
+  .clear-btn.show { display: inline-grid; }
+  .kbd { font-size: 12px; color: var(--soft); background: var(--chip); border: 1px solid var(--line);
+         border-radius: 6px; padding: 2px 7px; flex-shrink: 0; }
+
+  /* Instant dynamic suggestions ribbon */
+  .sugg-box { margin-top: 10px; display: none; flex-wrap: wrap; gap: 7px; align-items: center; }
+  .sugg-box.show { display: flex; }
+  .sugg-label { font-size: 13px; color: var(--soft); margin-inline-end: 4px; }
+  .sugg-btn { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+              padding: 5px 12px; font: inherit; font-size: 13.5px; cursor: pointer; text-align: start; }
+  .sugg-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+  /* Category chips & controls */
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+             margin: 22px 0 14px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cat { border: 1px solid var(--line); background: var(--surface); color: var(--soft); border-radius: 999px;
+         padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .cat[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  .cat:hover:not([aria-pressed="true"]) { background: var(--chip); color: var(--ink); }
+
+  .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+              padding: 10px 0 18px; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+  .status { font-size: 14px; color: var(--soft); margin: 0; }
+  .toggle-all { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+                padding: 6px 13px; font: inherit; font-size: 13.5px; cursor: pointer; }
+  .toggle-all:hover { background: var(--chip); }
+
+  /* Guide sections & accessible <details> cards */
+  .group { margin-bottom: 34px; }
+  .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+  .group-head h2 { font-family: "Fraunces", Georgia, serif; font-size: 22px; margin: 0; display: flex; align-items: center; gap: 8px; }
+  .group-count { font-size: 13px; color: var(--soft); }
+  .list { display: grid; gap: 10px; }
+
+  details.guide { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 14px 18px; }
+  details.guide[open] { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+  details.guide > summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; gap: 11px; }
+  details.guide > summary::-webkit-details-marker { display: none; }
+  details.guide > summary::before { content: "▸"; color: var(--accent); font-size: 15px; margin-top: 2px; flex-shrink: 0; display: inline-block; }
+  html[dir="rtl"] details.guide > summary::before { transform: scaleX(-1); }
+  details.guide[open] > summary::before { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    details.guide > summary::before { transition: transform 0.18s ease; }
+  }
+  .sum-text { flex: 1; min-width: 0; }
+  .sum-title { display: block; font-weight: 600; font-size: 16px; color: var(--ink); line-height: 1.4; }
+  .sum-sub { display: block; font-size: 14px; color: var(--soft); margin-top: 2px; }
+  .sum-tag { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+             background: var(--chip); color: var(--soft); white-space: nowrap; flex-shrink: 0; }
+
+  .guide-body { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+  .guide-body p { margin: 0 0 10px; }
+  .guide-body ol, .guide-body ul { margin: 0 0 10px; padding-inline-start: 22px; }
+  .guide-body li { margin-bottom: 6px; }
+  .tip { background: var(--accent-soft); border-inline-start: 3px solid var(--accent); border-radius: 10px;
+         padding: 10px 14px; margin-top: 10px; color: var(--ink); font-size: 14.5px; }
+  .copy-link { margin-top: 10px; border: 0; background: transparent; color: var(--accent); font: inherit;
+               font-size: 13px; font-weight: 600; cursor: pointer; padding: 0; }
+  .copy-link:hover { text-decoration: underline; }
+
+  mark { background: var(--mark-bg); color: var(--mark-ink); border-radius: 4px; padding: 0 2px; }
+
+  .empty { text-align: center; padding: 48px 20px; background: var(--surface); border: 1px dashed var(--line);
+           border-radius: 18px; display: none; }
+  .empty.show { display: block; }
+  .empty h3 { margin: 0 0 8px; }
+  .empty p { margin: 0 0 16px; color: var(--soft); }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .pill { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px;
+          text-decoration: none; font-size: 14.5px; font-weight: 500; cursor: pointer; color: var(--ink); font-family: inherit; }
+
+  .foot-card { margin: 36px 0 10px; padding: 22px; background: var(--surface); border: 1px solid var(--line);
+               border-radius: 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot-card h3 { margin: 0 0 4px; font-size: 18px; }
+  .foot-card p { margin: 0; color: var(--soft); font-size: 15px; }
+  footer { padding: 28px 0 50px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); margin-top: 34px; }
+
+  [data-ar] { display: none !important; }
+  html[lang="ar"] [data-en] { display: none !important; }
+  html[lang="ar"] [data-ar] { display: revert !important; }
+
+  @media (max-width: 720px) {
+    .hero { padding: 30px 0 20px; }
+    .kbd { display: none; }
+    .sum-tag { display: none; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img src="../img/icon.png" alt=""><span data-en>Athkari Premium</span><span data-ar>اذكاري بريميوم</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a class="navlink" href="../"><span data-en>Home</span><span data-ar>الرئيسية</span></a>
+    <a class="navlink" href="../extension/"><span data-en>Extension</span><span data-ar>الإضافة</span></a>
+    <a class="navlink" href="./" aria-current="page"><span data-en>Help</span><span data-ar>المساعدة</span></a>
+    <button class="lang" id="lang" type="button"><span data-en>العربية</span><span data-ar>English</span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1><span data-en>How-To Help Center</span><span data-ar>مركز المساعدة وأدلة الاستخدام</span></h1>
+    <p class="lead">
+      <span data-en>Type any letter or word below to find plain, step-by-step instructions for every feature in Athkari Premium — in English or Arabic.</span>
+      <span data-ar>اكتب أي حرف أو كلمة في الأسفل لتجد شرحًا واضحًا خطوة بخطوة لكل ميزة في تطبيق اذكاري بريميوم — بالعربية أو الإنجليزية.</span>
+    </p>
+
+    <div class="search-shell">
+      <div class="search-row">
+        <span class="search-ico" aria-hidden="true">🔎</span>
+        <input id="q" type="search" autocomplete="off" spellcheck="false"
+               aria-label="Search How-To guides"
+               placeholder="Search any feature, button, or question… (e.g. API key, Qibla, Quran, Purple Tools, backup)">
+        <button id="clear" class="clear-btn" type="button" aria-label="Clear search">✕</button>
+        <span class="kbd" aria-hidden="true">/</span>
+      </div>
+      <div id="suggestions" class="sugg-box" aria-label="Quick suggestions"></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div id="cats" class="cats" role="group" aria-label="Filter by topic"></div>
+  </div>
+
+  <div class="meta-row">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <button id="toggleAll" class="toggle-all" type="button" aria-expanded="false"></button>
+  </div>
+
+  <div id="results"></div>
+
+  <div id="empty" class="empty">
+    <h3><span data-en>No exact guide matched that search</span><span data-ar>لم نجد دليلًا يطابق هذا البحث</span></h3>
+    <p><span data-en>Try a shorter word (like “Qibla”, “key”, “Quran”, “backup”, or “Purple”), or email us directly and we will help you right away.</span><span data-ar>جرّب كلمة أقصر (مثل «قبلة» أو «مفتاح» أو «قرآن» أو «نسخة» أو «بنفسج»)، أو راسلنا مباشرة وسنساعدك فورًا.</span></p>
+    <div class="pills">
+      <button class="pill" id="resetBtn" type="button"><span data-en>Show all guides</span><span data-ar>عرض كل الأدلة</span></button>
+      <a class="pill" href="mailto:saud@athkarapp.net">saud@athkarapp.net</a>
+    </div>
+  </div>
+
+  <div class="foot-card">
+    <div>
+      <h3><span data-en>Still have a question?</span><span data-ar>لا يزال لديك سؤال؟</span></h3>
+      <p><span data-en>Write to us directly — we read and reply to every message ourselves.</span><span data-ar>راسلنا مباشرة — نقرأ كل رسالة ونرد عليها بأنفسنا.</span></p>
+    </div>
+    <div class="pills">
+      <a class="pill" href="mailto:saud@athkarapp.net">saud@athkarapp.net</a>
+      <a class="pill" href="../extension/"><span data-en>Computer Hands Extension</span><span data-ar>إضافة أدوات الحاسوب</span></a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  <span data-en>© 2026 Athkari Premium · Your AI keys and personal data stay on your device.</span>
+  <span data-ar>© ٢٠٢٦ اذكاري بريميوم · مفاتيحك وبياناتك الشخصية تبقى على جهازك.</span>
+</div></footer>
+
+<script>
+const CATEGORIES = [
+  { id: 'all',        ico: '✨', en: 'All topics',              ar: 'كل المواضيع' },
+  { id: 'start',      ico: '🌙', en: 'Getting Started & Themes', ar: 'البداية والمظاهر' },
+  { id: 'prayer',     ico: '🕌', en: 'Prayer & Qibla',          ar: 'الصلاة والقبلة' },
+  { id: 'worship',    ico: '📖', en: 'Dhikr, Quran & Calendar', ar: 'الأذكار والقرآن والتقويم' },
+  { id: 'consultant', ico: '🧠', en: 'The Consultant AI',       ar: 'المستشار الذكي' },
+  { id: 'tools',      ico: '📎', en: 'Documents & Media',       ar: 'المستندات والوسائط' },
+  { id: 'purple',     ico: '◆',  en: 'Purple Tools',            ar: 'بنفسج' },
+  { id: 'privacy',    ico: '🛡️', en: 'Keys, Privacy & Backup',  ar: 'المفاتيح والخصوصية والنسخ' },
+];
+
+const GUIDES = [
+  // ── GETTING STARTED & THEMES ─────────────────────────────────────────
+  {
+    id: 'language-and-font',
+    cat: 'start',
+    tags: 'language arabic english font size aa tashkeel vocalize text scale rtl ltr لغة عربي إنجليزي خط حجم تشكيل',
+    en: {
+      title: 'How to switch language (English / Arabic) and adjust text size',
+      sub: 'Change the whole app language, display scale, or chat typography in one tap.',
+      body: 'Athkari Premium is built natively in both Arabic and English, with full right-to-left layout.',
+      steps: [
+        'Tap the «ع» / «EN» circle in the top bar of the home screen to flip the entire app between English and Arabic immediately.',
+        'Tap «Aa» in the top bar (or «Display size» on the Prayer tab) to adjust global text comfort across screens.',
+        'Inside the Consultant chat, tap 📎 to resize chat text smoothly from 100% to 150% in 1% steps, pick a custom chat font, or tap «أَ» to receive fully vocalized (tashkeel) Arabic replies.'
+      ]
+    },
+    ar: {
+      title: 'كيف تغيّر اللغة (عربي / إنجليزي) وحجم الخط؟',
+      sub: 'بدّل لغة التطبيق أو حجم العرض أو خط المحادثة بضغطة واحدة.',
+      body: 'التطبيق مصمّم بالكامل باللغتين العربية والإنجليزية مع اتجاه قراءة طبيعي لكل لغة.',
+      steps: [
+        'اضغط دائرة «ع» أو «EN» في الشريط العلوي لتبديل لغة التطبيق فورًا بين العربية والإنجليزية.',
+        'اضغط «Aa» في الشريط العلوي (أو «حجم العرض» في تبويب الصلاة) لضبط راحة حجم النصوص في كل الشاشات.',
+        'داخل محادثة استشاري، افتح قائمة 📎 لتكبير نص الدردشة من 100% إلى 150% بدقة 1%، واختيار خط المحادثة، أو تفعيل «أَ» للحصول على ردود عربية مُشكّلة بالكامل.'
+      ]
+    }
+  },
+  {
+    id: 'themes-and-mihrab',
+    cat: 'start',
+    tags: 'theme dark mode mihrab horizon moon phase royal violet falaq mishkah appearance skin مظهر ثيم داكن محراب أفق',
+    en: {
+      title: 'How to switch themes (Mihrab, Horizon, and the Theme Gallery)',
+      sub: 'Move between Mihrab Sanctuary, Tasbih Horizon, and rich visual worlds.',
+      body: 'Your home screen adapts to your taste while keeping every prayer time and counter immediately reachable.',
+      steps: [
+        'On the default Dark theme, tap the «Mihrab ⇄» pill in the top bar to switch live between Mihrab Sanctuary (sculpted arch + watch-bezel dial) and Tasbih Horizon (prayer ribbon + curved bead arc).',
+        'Tap the circular theme swatch button at the far top-right of the bar to open the Theme Picker and preview every theme in the app.',
+        'Themes remember their look automatically and stay preserved across app updates.'
+      ]
+    },
+    ar: {
+      title: 'كيف تبدّل المظاهر (محراب، أفق، ومعرض الثيمات)؟',
+      sub: 'تنقّل بين محراب السكينة ومسبحة الأفق وبقية مظاهر التطبيق.',
+      body: 'تتكيّف الواجهة مع ذوقك مع إبقاء مواقيت الصلاة والعدّاد في متناول يدك دائمًا.',
+      steps: [
+        'في المظهر الافتراضي الداكن، اضغط شارة «محراب ⇄» في الشريط العلوي للتبديل الفوري بين «محراب السكينة» (قوس المحراب وقرص العدّاد) و«مسبحة الأفق» (شريط الصلوات وقوس السبحة).',
+        'اضغط الدائرة الملونة في طرف الشريط العلوي لفتح منتقي المظاهر ومعاينة جميع ثيمات التطبيق.',
+        'يحفظ التطبيق اختيارك تلقائيًا ولا يضيع مع التحديثات.'
+      ]
+    }
+  },
+  {
+    id: 'reorder-prayer-cards',
+    cat: 'start',
+    tags: 'reorder arrange cards prayer tab layout customize ترتيب بطاقات تبويب الصلاة تخصيص',
+    en: {
+      title: 'How to reorder cards on the Prayer tab',
+      sub: 'Put Next Prayer, Qibla, Nearest Mosque, or Prayer Times in the order you prefer.',
+      body: 'You can organize the Prayer tab so your most-used card always appears at the top.',
+      steps: [
+        'Open the Prayer tab from the bottom navigation bar.',
+        'Open Prayer Settings (⚙) and choose card arrangement / reorder options.',
+        'Place Qibla, Prayer Times, Nearest Mosque, or Next Event in whatever order fits your daily flow.'
+      ]
+    },
+    ar: {
+      title: 'كيف تعيد ترتيب البطاقات في تبويب الصلاة؟',
+      sub: 'ضع القبلة أو أوقات الصلاة أو أقرب مسجد بالترتيب الذي تفضّله.',
+      body: 'يمكنك ترتيب بطاقات تبويب الصلاة ليظهر ما تستخدمه أولًا في الأعلى.',
+      steps: [
+        'افتح تبويب «الصلاة» من الشريط السفلي.',
+        'افتح إعدادات الصلاة (⚙) واختر ترتيب البطاقات.',
+        'رتّب بطاقات القبلة، ومواقيت الصلاة، وأقرب مسجد، والمناسبة القادمة كما يناسب يومك.'
+      ]
+    }
+  },
+  {
+    id: 'siri-shortcuts-ios',
+    cat: 'start',
+    tags: 'siri shortcuts ios iphone voice command next prayer app intents سيري اختصارات آيفون صوت',
+    en: {
+      title: 'How to use Siri & Apple Shortcuts on iPhone',
+      sub: 'Ask for the next prayer without opening the app, or jump straight into Qibla, Quran, or Consultant.',
+      body: 'Athkari Premium registers 10 native Apple App Intents on iOS.',
+      steps: [
+        'Say «Hey Siri, Next Prayer in Athkari» — Siri reads your next prayer name and time aloud without even unlocking or opening the app.',
+        'Open Apple’s built-in Shortcuts app and search «Athkari» to build custom automations (for example, opening Morning Athkar at sunrise or Qibla when arriving at a hotel).',
+        'Available intents include Next Prayer, Open Qibla, Open Quran, Open Ruqya, Open Consultant, Morning/Evening Athkar, and Today’s Prayer Times.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم Siri واختصارات Apple على آيفون؟',
+      sub: 'اسأل عن الصلاة القادمة دون فتح التطبيق، أو افتح القبلة والقرآن واستشاري بصوتك.',
+      body: 'يدعم اذكاري بريميوم 10 اختصارات أصلية لـ Siri وتطبيق الاختصارات على iOS.',
+      steps: [
+        'قل «يا Siri، الصلاة القادمة في اذكاري» لتقرأ لك Siri اسم الصلاة القادمة ووقتها مباشرة دون فتح التطبيق.',
+        'افتح تطبيق «الاختصارات» (Shortcuts) على آيفون وابحث عن «اذكاري» لبناء أتمتة يومية (مثل فتح أذكار الصباح تلقائيًا أو القبلة عند السفر).',
+        'تشمل الاختصارات: الصلاة القادمة، فتح القبلة، فتح القرآن، الرقية، استشاري، أذكار الصباح والمساء، ومواقيت اليوم.'
+      ]
+    }
+  },
+
+  // ── PRAYER & QIBLA ───────────────────────────────────────────────────
+  {
+    id: 'prayer-times-method',
+    cat: 'prayer',
+    tags: 'prayer times calculation method umm al qura mwl isna location travel gps مواقيت الصلاة طريقة الحساب أم القرى سفر موقع',
+    en: {
+      title: 'How to set up accurate Prayer Times & calculation method',
+      sub: 'Choose Umm al-Qura, MWL, ISNA, Egyptian, or regional methods with automatic travel updates.',
+      body: 'Prayer times compute locally on your device for 174+ countries and update when you travel.',
+      steps: [
+        'Open the Prayer tab and tap «Method» inside the Prayer Times card.',
+        'Pick your preferred calculation authority (such as Umm al-Qura, Muslim World League, Egyptian, Karachi, or North America) and Asr madhhab (Standard or Hanafi).',
+        'Grant location permission so the app updates prayer times automatically whenever you move to a new city.'
+      ]
+    },
+    ar: {
+      title: 'كيف تضبط مواقيت الصلاة وطريقة الحساب؟',
+      sub: 'اختر تقويم أم القرى أو رابطة العالم الإسلامي وغيرها مع تحديث تلقائي عند السفر.',
+      body: 'تُحسب مواقيت الصلاة محليًا على جهازك لأكثر من 174 دولة وتتحدث تلقائيًا عند انتقالك.',
+      steps: [
+        'افتح تبويب «الصلاة» واضغط زر «طريقة الحساب» داخل بطاقة مواقيت الصلاة.',
+        'اختر الجهة المعتمدة (مثل أم القرى، رابطة العالم الإسلامي، الهيئة المصرية، كراتشي، وغيرها) ومذهب العصر (الجمهور أو الحنفي).',
+        'امنح صلاحية الموقع ليتحدّث التوقيت تلقائيًا عند سفرك لأي مدينة.'
+      ]
+    }
+  },
+  {
+    id: 'adhan-iqama-wasilah',
+    cat: 'prayer',
+    tags: 'adhan azan iqama notification alert sound alarmkit ios long ring wasilah dua أذان إقامة تنبيه صوت دعاء الوسيلة إشعار',
+    en: {
+      title: 'How to customize Adhan sounds, Iqama offsets & Wasilah reminders',
+      sub: 'Choose a muezzin per prayer, set pre-prayer reminders, and enjoy full-length Adhan on Android and iOS.',
+      body: 'Every prayer can carry its own sound, pre-adhan reminder, and iqama countdown.',
+      steps: [
+        'Open the Prayer tab and tap «Settings» on the Prayer Times card.',
+        'Choose your favorite muezzin voice (Makkah, Madinah, Al-Aqsa, and more) or toggle silent/short alerts per individual prayer.',
+        'Set custom Iqama minutes per prayer — the Adhan/Wasilah du’a card clears cleanly right at your prayer’s Iqama time.',
+        'On iOS 26+, the app uses native AlarmKit so full-length Adhan plays cleanly beyond Apple’s 30-second notification limit (with chained audio fallback on earlier iOS).'
+      ]
+    },
+    ar: {
+      title: 'كيف تخصّص الأذان ومواعيد الإقامة ودعاء الوسيلة؟',
+      sub: 'اختر مؤذنًا لكل صلاة واضبط التنبيه المسبق والأذان الكامل على أندرويد وآيفون.',
+      body: 'لكل صلاة إعداداتها المستقلة من صوت الأذان، والتنبيه قبل الوقت، وموعد الإقامة.',
+      steps: [
+        'افتح تبويب «الصلاة» واضغط «الإعدادات» في بطاقة مواقيت الصلاة.',
+        'اختر صوت المؤذن المفضّل (مكة، المدينة، الأقصى وغيرها) أو اجعل بعض الصلوات صامتة أو بتنبيه قصير.',
+        'حدّد دقائق الإقامة لكل صلاة — وستختفي بطاقة الأذان ودعاء الوسيلة تلقائيًا عند حلول وقت الإقامة.',
+        'على iOS 26 فأحدث يستخدم التطبيق AlarmKit الأصلي لتشغيل الأذان كاملًا يتجاوز حد الثلاثين ثانية.'
+      ]
+    }
+  },
+  {
+    id: 'qibla-compass-styles',
+    cat: 'prayer',
+    tags: 'qibla compass armillary geodesic prism sundial classic kaaba sun moon direction قبلة بوصلة كعبة شمس قمر اتجاه',
+    en: {
+      title: 'How to use the Qibla Compass & switch compass designs',
+      sub: 'Choose from Armillary, Geodesic, Prism, Sundial Eclipse, or Classic — and cross-check with the Sun & Moon.',
+      body: 'The Qibla dial shows both magnetic bearing and the live positions of the Sun and Moon so you can verify accuracy anywhere on Earth.',
+      steps: [
+        'Open the Prayer tab and scroll to the «Qibla Direction» card.',
+        'Tap the style pill right above the dial (e.g. «Armillary ▾») to switch between Armillary, Geodesic, Prism, Sundial Eclipse, and Classic compass faces.',
+        'Hold your phone flat and rotate until the Kaaba marker aligns with the top pointer. Use the Sun/Moon markers on the outer ring to double-check direction if you are indoors near metal.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم بوصلة القبلة وتبدّل تصاميمها؟',
+      sub: 'اختر بين Armillary وGeodesic وPrism وSundial Eclipse وClassic وتحقق بالشمس والقمر.',
+      body: 'تعرض بوصلة القبلة الاتجاه المغناطيسي مع موضع الشمس والقمر الحيّ للتحقق من الدقة في أي مكان.',
+      steps: [
+        'افتح تبويب «الصلاة» وانتقل إلى بطاقة «اتجاه القبلة».',
+        'اضغط شارة التصميم أعلى البوصلة (مثل «Armillary ▾») للتبديل بين التصاميم المختلفة.',
+        'أمسك الهاتف أفقيًا وأدره حتى تصطف علامة الكعبة مع المؤشر العلوي. ويمكنك التحقق بموضع الشمس والقمر عند وجود معادن قريبة.'
+      ]
+    }
+  },
+  {
+    id: 'calibrate-compass-mosques',
+    cat: 'prayer',
+    tags: 'calibrate compass figure 8 inaccurate nearest mosque maps walking distance معايرة بوصلة ثمانية أقرب مسجد خريطة',
+    en: {
+      title: 'How to calibrate the Qibla compass & find Nearest Mosques',
+      sub: 'Fix compass drift in 5 seconds and navigate to the closest mosque on foot or by car.',
+      body: 'Magnetic interference from cases, cars, or steel floors can briefly skew any phone compass.',
+      steps: [
+        'Tap the «?» circle right next to «Qibla Direction» to watch the built-in figure-8 calibration demo.',
+        'Gently move your phone in a smooth figure-8 motion three times away from magnetic mounts or metal desks until accuracy improves.',
+        'Right above the Qibla card, the «Nearest Mosque» card shows the closest mosque, walking time, and a 1-tap map button to open directions in Google Maps or Apple Maps.'
+      ]
+    },
+    ar: {
+      title: 'كيف تعاير البوصلة وتجد أقرب مسجد إليك؟',
+      sub: 'أصلح انحراف البوصلة خلال ثوانٍ وافتح الاتجاهات لأقرب مسجد.',
+      body: 'قد يؤثر القرب من المغناطيس أو المعادن على دقة حساس البوصلة مؤقتًا.',
+      steps: [
+        'اضغط دائرة «؟» بجانب «اتجاه القبلة» لمشاهدة فيديو توضيحي لحركة المعايرة بشكل الرقم 8.',
+        'حرّك هاتفك بهدوء على شكل رقم 8 ثلاث مرات بعيدًا عن الحوامل المغناطيسية حتى تستقر القراءة.',
+        'تعرض بطاقة «أقرب مسجد» اسم المسجد الأقرب ومسافة المشي وزر خريطة مباشر لفتح الاتجاهات.'
+      ]
+    }
+  },
+  {
+    id: 'reliable-prayer-alerts',
+    cat: 'prayer',
+    tags: 'battery optimization background notification delayed missed adhan android permissions بطارية إشعارات متأخرة أذان لا يعمل خلفية',
+    en: {
+      title: 'How to keep Prayer & Adhan alerts firing on time',
+      sub: 'Prevent aggressive Android battery savers from delaying notifications.',
+      body: 'Some Android phones pause background alarms unless the app is allowed unrestricted battery.',
+      steps: [
+        'If you see the battery nudge card on the Prayer tab, tap it to open your phone’s App Battery settings directly.',
+        'Select «Unrestricted» (or disable «Manage automatically» on Honor/Huawei/Samsung devices).',
+        'Confirm Notifications and Exact Alarms permissions are enabled in your device settings.'
+      ]
+    },
+    ar: {
+      title: 'كيف تضمن وصول تنبيهات الصلاة والأذان في وقتها تمامًا؟',
+      sub: 'امنع موفّر البطارية في أندرويد من تأخير إشعارات الأذان.',
+      body: 'بعض أجهزة أندرويد تؤجّل المنبّهات في الخلفية ما لم يُمنح التطبيق صلاحية البطارية غير المقيّدة.',
+      steps: [
+        'عند ظهور بطاقة تنبيه البطارية في تبويب الصلاة، اضغطها لفتح إعدادات بطارية التطبيق مباشرة.',
+        'اختر «غير مقيّد» (Unrestricted) أو أوقف «الإدارة التلقائية» في أجهزة هونر وسامسونج.',
+        'تأكد من تفعيل صلاحية الإشعارات والمنبّهات الدقيقة للتطبيق في إعدادات الهاتف.'
+      ]
+    }
+  },
+
+  // ── DHIKR, QURAN, RUQYA, CALENDAR & STATS ────────────────────────────
+  {
+    id: 'dhikr-tasbih-counter',
+    cat: 'worship',
+    tags: 'dhikr tasbih counter morning evening target reset sound haptic streak أذكار الصباح المساء تسبيح عداد صوت تصفير سلسلة',
+    en: {
+      title: 'How to use the Dhikr & Tasbih counter (Morning / Evening)',
+      sub: 'Switch athkar sets, change targets (33× / 100×), toggle sound, and build daily streaks.',
+      body: 'The home counter is built for calm, eyes-free tapping.',
+      steps: [
+        'Tap «Morning» or «Evening» pills at the top of the card to switch between daily athkar collections, or swipe / tap ‹ › arrows to move through individual adhkar.',
+        'Tap the «100× ▾» pill to choose your target count for any dhikr.',
+        'Tap the central dial to count (every tap records automatically in Stats). Use «Reset» to clear the current dhikr or the speaker icon to toggle gentle audio/haptic ticks.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم عدّاد الأذكار والتسبيح (الصباح والمساء)؟',
+      sub: 'بدّل بين أذكار الصباح والمساء، غيّر الهدف (33× / 100×)، وتحكم بالصوت.',
+      body: 'صُمّم عدّاد الصفحة الرئيسية لتسبيح هادئ ومريح بيد واحدة.',
+      steps: [
+        'اضغط شارة «الصباح» أو «المساء» أعلى البطاقة للتنقل بين مجموعات الأذكار، أو استخدم الأسهم للتنقل بين الأذكار.',
+        'اضغط شارة «100× ▾» لتغيير العدد المستهدف للذكر.',
+        'اضغط القرص المركزي للتسبيح (تُحفظ كل تسبيحة تلقائيًا في الإحصاءات)، واستخدم زر التصفير أو أيقونة الصوت كما تشاء.'
+      ]
+    }
+  },
+  {
+    id: 'quran-reader-orb',
+    cat: 'worship',
+    tags: 'quran orb celestial horizon codex dawn dusk night bookmark page ramadan challenge قرآن كرة قراءة صفحة علامة ورد رمضان سحر شفق ليل',
+    en: {
+      title: 'How to read the Quran & track your daily wird',
+      sub: 'Open the golden Quran orb, pick Dawn / Dusk / Night moods, bookmark your page, and track Ramadan progress.',
+      body: 'The golden Quran orb sits right on your home screen for instant, distraction-free reading.',
+      steps: [
+        'Tap the glowing «Quran» orb on the Counter screen to open your last read page immediately.',
+        'Inside the Celestial Horizon Codex reader, tap the mood swatches to switch between Dawn (سَحَر), Dusk (شَفَق), and Night (لَيل) reading atmospheres.',
+        'Set your page bookmark, daily page goal (wird), or join the built-in Ramadan completion tracker — progress is saved locally.'
+      ]
+    },
+    ar: {
+      title: 'كيف تقرأ القرآن وتتابع وردك اليومي؟',
+      sub: 'افتح كرة القرآن المضيئة، بدّل بين أجواء سَحَر وشَفَق ولَيل، واحفظ علامة الصفحة والورد.',
+      body: 'تجلس كرة القرآن على الشاشة الرئيسية لتصل إلى صفحتك الأخيرة بضغطة واحدة.',
+      steps: [
+        'اضغط كرة «القرآن» المضيئة في شاشة العدّاد لفتح آخر صفحة توقفت عندها فورًا.',
+        'داخل المصحف، اختر المزاج البصري المناسب للقراءة: سَحَر، شَفَق، أو لَيل.',
+        'ضَع علامة صفحتك وحدّد وردك اليومي أو خطة ختم رمضان — وتُحفظ متابعتك محليًا بأمان.'
+      ]
+    }
+  },
+  {
+    id: 'ruqya-room',
+    cat: 'worship',
+    tags: 'ruqya sharia healing verses adhkar reading رقية شرعية آيات قراءة',
+    en: {
+      title: 'How to read Prophetic Ruqya',
+      sub: 'A quiet, sequential room for authentic Ruqya verses and supplications.',
+      body: 'Open the «Ruqya» tab in the bottom bar for curated prophetic supplications and Quranic verses organized for continuous recitation rather than distracted browsing.',
+      steps: [
+        'Tap «Ruqya» in the bottom navigation bar.',
+        'Read sequentially at your own pace — display size and language preferences apply automatically.'
+      ]
+    },
+    ar: {
+      title: 'كيف تقرأ الرقية الشرعية؟',
+      sub: 'غرفة هادئة للآيات والأدعية المأثورة مرتّبة للقراءة المتسلسلة.',
+      body: 'افتح تبويب «الرقية» في الشريط السفلي لتقرأ الآيات والأذكار الثابتة في الرقية بتركيز وهدوء.',
+      steps: [
+        'اضغط تبويب «الرقية» في الشريط السفلي.',
+        'اقرأ بالتسلسل على راحتك مع احترام إعدادات حجم الخط في التطبيق.'
+      ]
+    }
+  },
+  {
+    id: 'hijri-calendar-khalawi',
+    cat: 'worship',
+    tags: 'hijri gregorian calendar islamic events holidays school vacation khalawi seasons suhail wasm skins تقويم هجري ميلادي خلاوي سهيل الوسم إجازات مناسبات',
+    en: {
+      title: 'How to explore the Hijri Calendar & Khalawi Seasons (12 skins)',
+      sub: 'View Hijri/Gregorian dates side by side, Islamic events, holidays, and Arabian seasons.',
+      body: 'The Calendar tab pairs the Hijri and Gregorian calendars with regional holidays and the heritage Khalawi seasons card.',
+      steps: [
+        'Tap «Calendar» in the bottom bar to browse Hijri and Gregorian dates together along with upcoming Islamic events and school/national holidays.',
+        'Scroll to the «Khalawi» seasons card to see traditional Arabian seasons (Suhail, Al-Wasm, Al-Shabt, and more) with their date counts.',
+        'Tap the 🎨 palette icon on the Khalawi card to switch among 12 bespoke visual skins.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم التقويم الهجري وبطاقة خلاوي للمواسم (12 كسوة)؟',
+      sub: 'اعرض الهجري والميلادي معًا، والمناسبات والإجازات، ومواسم العرب (سهيل، الوسم…).',
+      body: 'يجمع تبويب التقويم بين الهجري والميلادي والمناسبات الإسلامية وبطاقة «خلاوي» للمواسم.',
+      steps: [
+        'افتح تبويب «التقويم» لمشاهدة التاريخ الهجري والميلادي والمناسبات القادمة والإجازات.',
+        'انتقل إلى بطاقة «خلاوي» لمتابعة مواسم السنة (سهيل، الوسم، الشبط، وغيرها) بحساباتها.',
+        'اضغط أيقونة اللوحة 🎨 داخل بطاقة خلاوي للتبديل بين 12 كسوة فنية مختلفة.'
+      ]
+    }
+  },
+  {
+    id: 'stats-streaks',
+    cat: 'worship',
+    tags: 'stats statistics streaks history dhikr count free premium إحصاءات سلاسل سجل تسبيح مجاني',
+    en: {
+      title: 'How to view your Dhikr Stats & daily streaks',
+      sub: 'Every tasbih is counted forever for free — nothing is ever lost.',
+      body: 'The Stats tab tracks your daily rhythm, streaks, and total counts over time.',
+      steps: [
+        'Tap «Stats» in the bottom bar to review your daily streaks, totals, and activity patterns.',
+        'All counting and recording is always free and stored locally on your device.'
+      ]
+    },
+    ar: {
+      title: 'كيف تتابع إحصاءات الذكر وسلاسلك اليومية؟',
+      sub: 'كل تسبيحة تُسجَّل دائمًا ومجانًا ولا يضيع شيء من إنجازك.',
+      body: 'يعرض تبويب الإحصاءات رحلتك اليومية وسلاسل الالتزام وأنماطك في الذكر.',
+      steps: [
+        'اضغط تبويب «الإحصاءات» في الشريط السفلي لمشاهدة إجمالي تسبيحاتك وسلاسلك اليومية.',
+        'يُحفظ سجلك بالكامل محليًا على جهازك ومجانًا دائمًا.'
+      ]
+    }
+  },
+
+  // ── THE CONSULTANT AI ────────────────────────────────────────────────
+  {
+    id: 'open-consultant-auto',
+    cat: 'consultant',
+    tags: 'consultant ai chat orb auto mode pin model claude chatgpt gpt gemini grok deepseek openrouter استشاري ذكاء اصطناعي محادثة نماذج تلقائي',
+    en: {
+      title: 'How to open the Consultant & choose Auto vs pinning a model',
+      sub: 'Bring your own API keys (BYOK) — you pay providers directly with zero app markup.',
+      body: 'The Consultant is your private AI workspace inside Athkari Premium.',
+      steps: [
+        'Tap the glowing violet Consultant orb on the Counter screen (or from the Prayer tab on other themes).',
+        'Tap the gear icon (⚙) in the top-right corner of the chat to pick your active provider and model.',
+        'Choose «Auto ✨» to let the app pick the best model per task (vision for images, chat model for text), or pin one specific model (like Claude, GPT, Gemini, Grok, or DeepSeek) for every turn.',
+        'Watch the live context ring at the top of the chat to see how full the current conversation window is.'
+      ]
+    },
+    ar: {
+      title: 'كيف تفتح «استشاري» وتختار بين وضع Auto وتثبيت نموذج؟',
+      sub: 'يعمل بمفاتيحك الخاصة (BYOK) — تدفع للمزوّد مباشرة دون أي عمولة من التطبيق.',
+      body: '«استشاري» هو مساحتك الذكية الخاصة داخل اذكاري بريميوم.',
+      steps: [
+        'اضغط كرة «استشاري» البنفسجية المضيئة في شاشة العدّاد (أو من تبويب الصلاة في المظاهر الأخرى).',
+        'اضغط أيقونة الإعدادات (⚙) أعلى المحادثة لاختيار المزوّد والنموذج.',
+        'اختر «Auto ✨» ليختار التطبيق أنسب نموذج لكل مهمة (صورة أو نص)، أو ثبّت نموذجًا واحدًا بعينه لكل رسائلك.',
+        'تابع حلقة عدّاد السياق أعلى المحادثة لمعرفة امتلاء نافذة الجلسة الحالية.'
+      ]
+    }
+  },
+  {
+    id: 'add-api-keys',
+    cat: 'consultant',
+    tags: 'api key setup openai anthropic claude xai grok management key balance gemini deepseek openrouter keystore مفتاح ربط رصيد',
+    en: {
+      title: 'How to add your API keys (OpenAI, Claude, Grok, Gemini, DeepSeek, OpenRouter)',
+      sub: 'Keys stay encrypted on your device and validate immediately on save.',
+      body: 'You can add one provider or several — switching between them anytime in one tap.',
+      steps: [
+        'Create an API key from your preferred provider console: OpenAI (platform.openai.com), Anthropic Claude (console.anthropic.com), xAI Grok (console.x.ai), Google Gemini (aistudio.google.com), DeepSeek (platform.deepseek.com), or OpenRouter (openrouter.ai).',
+        'Open Consultant → tap ⚙ (Keys) → select the provider card → paste your key and save.',
+        'The app checks the key right away and shows a ✓ checkmark when ready. Keys are stored strictly in your phone’s encrypted Keystore/Keychain — never sent to any Athkari server.',
+        'Tip for Grok: paste an optional read-only «Management key» from console.x.ai to display your live credit balance right on the Grok card.'
+      ]
+    },
+    ar: {
+      title: 'كيف تُدخل مفاتيح API (OpenAI، Claude، Grok، Gemini، DeepSeek، OpenRouter)؟',
+      sub: 'تُحفظ المفاتيح مشفّرة على جهازك وتُتحقَّق فورًا عند الحفظ.',
+      body: 'يمكنك إضافة مزوّد واحد أو عدة مزوّدين والتبديل بينهم بضغطة واحدة.',
+      steps: [
+        'أنشئ مفتاح API من لوحة المزوّد: OpenAI أو Anthropic أو xAI أو Google AI Studio أو DeepSeek أو OpenRouter.',
+        'افتح استشاري ← اضغط ⚙ (المفاتيح) ← اختر بطاقة المزوّد ← الصق المفتاح واحفظ.',
+        'يتحقق التطبيق من المفتاح فورًا ويعرض علامة ✓، ويُخزّن المفتاح محليًا في خزنة جهازك المشفّرة ولا يغادر هاتفك لأي خادم لنا.',
+        'نصيحة لمستخدمي Grok: يمكنك إضافة «مفتاح إدارة» (قراءة فقط) من console.x.ai ليظهر رصيدك الحي مباشرة في البطاقة.'
+      ]
+    }
+  },
+  {
+    id: 'openrouter-free-ban',
+    cat: 'consultant',
+    tags: 'openrouter free models router block ban list custom model zero cost أوبن راوتر مجاني حظر نموذج مخصص',
+    en: {
+      title: 'How to use OpenRouter Free Models & the 1-Tap Ban List',
+      sub: 'Chat at $0 using OpenRouter’s free router and permanently block models you dislike.',
+      body: 'OpenRouter gives access to dozens of models — including a zero-cost Free Models Router.',
+      steps: [
+        'Paste your OpenRouter key in ⚙ → OpenRouter and select «Free Models Router» (or any paid/custom model ID).',
+        'Every reply bubble shows the exact model name that actually answered you.',
+        'If a free model gives weak answers, tap the 1-tap «Block» pill right on its bubble — the app bans that model and routes future free turns around it automatically. Manage blocked models anytime inside the OpenRouter model picker.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم نماذج OpenRouter المجانية وقائمة الحظر بضغطة واحدة؟',
+      sub: 'تحدث مجانًا عبر موجّه النماذج المجانية واحظر أي نموذج ضعيف للأبد بضغطة.',
+      body: 'يمنحك OpenRouter عشرات النماذج، بما فيها موجّه النماذج المجانية بتكلفة صفر.',
+      steps: [
+        'أدخل مفتاح OpenRouter في ⚙ ← OpenRouter واختر «موجّه النماذج المجانية» (أو أي نموذج مخصّص).',
+        'يعرض كل رد اسم النموذج الفعلي الذي أجابك في رأس الفقاعة.',
+        'إذا لم يعجبك نموذج مجاني، اضغط زر «حظر» مباشرة على رسالته وسيتجاوزه التطبيق تلقائيًا في المرات القادمة. يمكنك إدارة المحظورين من منتقي النماذج.'
+      ]
+    }
+  },
+  {
+    id: 'thinking-and-web-search',
+    cat: 'consultant',
+    tags: 'think reasoning web search internet online sources exa tavily deepseek تفكير بحث إنترنت مصادر',
+    en: {
+      title: 'How to turn on Extended Thinking (🧠) & Live Web Search (🌐)',
+      sub: 'Give models deeper reasoning time or live internet citations — including Exa/Tavily for DeepSeek.',
+      body: 'Two instant switches control how deeply the Consultant thinks and whether it browses the live web.',
+      steps: [
+        'Tap the 🧠 Thinking toggle (in 📎 or the composer bar) for deeper multi-step reasoning on hard problems.',
+        'Tap the 🌐 Globe button next to the send box to enable live web search with cited sources — each reply labels which provider ran the search.',
+        'Using DeepSeek? Add a free or paid Exa or Tavily key inside ⚙ → DeepSeek so DeepSeek gets real-time web search just like Claude, GPT, Gemini, and Grok.'
+      ]
+    },
+    ar: {
+      title: 'كيف تفعّل التفكير العميق (🧠) والبحث الحي في الإنترنت (🌐)؟',
+      sub: 'امنح النموذج وقت تفكير أطول أو بحثًا حيًّا بالمصادر — بما في ذلك Exa وTavily لـ DeepSeek.',
+      body: 'مفتاحان سريعان يتحكمان في عمق التفكير والوصول إلى الإنترنت المباشر.',
+      steps: [
+        'فعّل زر 🧠 «فكّر» لمنح النموذج وقت استدلال أعمق في المسائل المعقّدة.',
+        'اضغط أيقونة الكرة الأرضية 🌐 بجانب حقل الإرسال لتفعيل البحث الحي في الويب مع عرض المصادر.',
+        'تستخدم DeepSeek؟ أضف مفتاح Exa أو Tavily داخل ⚙ ← DeepSeek ليتمتع ببحث إنترنت حقيقي كسائر المزوّدين.'
+      ]
+    }
+  },
+  {
+    id: 'tri-fusion-deep-search',
+    cat: 'consultant',
+    tags: 'tri-fusion dual-fusion deep search research report pdf export library recycle bin بحث عميق تقرير دمج ثلاثي ثنائي مكتبة سلة',
+    en: {
+      title: 'How to use Tri-Fusion (✦) & Deep Search Research Reports (🔭)',
+      sub: 'Have multiple AIs deliberate and cross-check each other, or generate publication-grade PDF research reports.',
+      body: 'Two powerhouse modes for high-stakes questions and deep research.',
+      steps: [
+        'Tri-Fusion (in 📎 → Tri-Fusion Thinking): Grok and GPT answer your question independently in real time, then Claude judges and fuses the strongest synthesis. Free feature (uses your own three keys).',
+        'Deep Search (tap 🔭 beside the composer): launch GPT, Claude, or Dual-Fusion ✦ (both research independently and merge into one cross-verified report). Choose Fast or Economy speed and Arabic, English, or bilingual output.',
+        'Every report auto-saves in the Deep Search Library (deleting a chat never removes it), keeps a 30-day Recycle Bin, and exports cleanly to letterpress PDF, Word, or Markdown.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم الدمج الثلاثي (Tri-Fusion ✦) وتقارير البحث العميق (🔭)؟',
+      sub: 'اجعل عدة عقول تتناظر وتُحكِّم، أو أنشئ تقارير بحثية موثّقة قابلة للتصدير كـ PDF وWord.',
+      body: 'وضعان فائقان للأسئلة المهمة والأبحاث المتعمّقة.',
+      steps: [
+        'الدمج الثلاثي (من 📎 ← تفكير Tri-Fusion): يجيب Grok وGPT باستقلال حي أمامك، ثم يقرأ Claude الجوابين ويصوغ خلاصة واحدة أسمى.',
+        'البحث العميق (زر 🔭 بجانب حقل الكتابة): شغّل GPT أو Claude أو Dual-Fusion ✦ (يبحث الاثنان باستقلال ثم يدمجان تقريرًا واحدًا متحققًا منه) بالسرعة السريعة أو الاقتصادية وبالعربية أو الإنجليزية أو الاثنتين.',
+        'يُحفظ كل تقرير في «مكتبة البحث العميق» تلقائيًا مع سلة محذوفات لـ 30 يومًا وتصدير فاخر بصيغة PDF أو Word أو Markdown.'
+      ]
+    }
+  },
+  {
+    id: 'personalization-fingerprint',
+    cat: 'consultant',
+    tags: 'personalization dreams room fingerprint biometric lock memory about me شخصنة أحلام بصمة قفل ذاكرة غرفة خاصة',
+    en: {
+      title: 'How to set up Personalization & lock it with Fingerprint / Face ID',
+      sub: 'Tell the assistant who you are and keep your private room behind biometric lock.',
+      body: 'Your Personalization room lets the Consultant tailor its tone and context to you — completely under your control.',
+      steps: [
+        'Inside the Consultant chat, open 📎 → «Personalization & Dreams».',
+        'Write what you want the assistant to keep in mind (name, preferences, profession, style). You can edit or erase anything anytime.',
+        'Enable the biometric lock so even if someone holds your unlocked phone, only your fingerprint or Face ID can open your private room.'
+      ]
+    },
+    ar: {
+      title: 'كيف تعدّ غرفة «الشخصنة والأحلام» وتقفلها بالبصمة؟',
+      sub: 'عرّف المساعد بما تحب مراعاته واحفظ غرفتك الخاصة خلف قفل البصمة أو الوجه.',
+      body: 'تتيح لك غرفة الشخصنة تخصيص أسلوب المساعد ومعرفته بك مع تحكّمك الكامل في كل سطر.',
+      steps: [
+        'داخل محادثة استشاري، افتح 📎 ← «الشخصنة والأحلام».',
+        'اكتب ما تريد أن يراعيه المساعد في ردوده (الاسم، الأسلوب، مجال عملك…) ويمكنك التعديل أو الحذف في أي وقت.',
+        'فعّل القفل الحيوي (البصمة / الوجه) فلا يفتح غرفتك أحد حتى لو أمسك هاتفك مفتوحًا.'
+      ]
+    }
+  },
+
+  // ── DOCUMENTS & MEDIA ────────────────────────────────────────────────
+  {
+    id: 'saudi-statutes-legal',
+    cat: 'tools',
+    tags: 'saudi statutes law legal consultation canonical court claim defense appeal pdf experts bureau أنظمة سعودية قانون محكمة صحيفة دعوى مذكرة هيئة الخبراء',
+    en: {
+      title: 'How to use the Saudi Statutes Library (📕) & Legal Consultation Mode (⚖️)',
+      sub: 'Cite official Saudi law articles automatically, draft court PDFs, and run Experts Bureau debates.',
+      body: 'Athkari Premium bundles official Saudi legal texts from the Bureau of Experts right at the Consultant’s desk.',
+      steps: [
+        'Mention a Saudi legal topic (labour, divorce, lease, traffic, companies, cyber crime…) and the Consultant automatically opens the matching law book — shown as a 📕 chip above the composer (tap to close or reopen anytime).',
+        'For strict article-cited legal analysis or court drafting, open 📎 → Tools → «⚖️ Canonical Consultation Mode».',
+        'Ask it to draft a statement of claim, defense memo, appeal, rejoinder, or execution request — it gathers key facts and produces a formal, ready-to-review PDF card.',
+        'Turn on «Experts Bureau» inside Legal Mode to have two opposing legal experts debate your case while a judge grounds every point in official statutes.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم مكتبة الأنظمة السعودية (📕) ووضع الاستشارة النظامية (⚖️)؟',
+      sub: 'استشهاد تلقائي بالمواد الرسمية، وصياغة مذكرات قضائية بصيغة PDF، ومناظرة هيئة الخبراء.',
+      body: 'يحمل التطبيق نصوص الأنظمة السعودية الرسمية الكاملة من هيئة الخبراء مباشرة في يد المستشار.',
+      steps: [
+        'اذكر أي موضوع نظامي (عمل، أحوال شخصية، إيجار، مرور، شركات، جرائم معلوماتية…) فيفتح المستشار النظام تلقائيًا كوسم 📕 فوق حقل الكتابة (اضغطه لإغلاقه أو إعادته).',
+        'للاستشارات المنضبطة بالمواد أو صياغة الأوراق القضائية، افتح 📎 ← الأدوات ← «⚖️ وضع الاستشارة النظامية».',
+        'اطلب صياغة صحيفة دعوى أو مذكرة دفاع أو اعتراض استئنافي أو تعقيب أو طلب تنفيذ ليجهّز لك ملف PDF رسميًا.',
+        'فعّل «هيئة الخبراء» داخل الوضع ليتناظر خبيران (أحدهما يبني قضيتك والآخر يختبرها كخصم) ثم يحكم القاضي مستندًا إلى نصوص الأنظمة.'
+      ]
+    }
+  },
+  {
+    id: 'attach-files-gemini-slicing',
+    cat: 'tools',
+    tags: 'attach pdf word excel photo video gemini file slicing inspect pages password pdf إرفاق ملف صورة فيديو تقطيع صفحات جيميني كلمة مرور',
+    en: {
+      title: 'How to attach Photos, PDFs, Word/Excel & huge Videos/Documents',
+      sub: 'Read password-protected PDFs locally and inspect long PDFs or videos slice-by-slice with Gemini.',
+      body: 'Tap 📎 inside Consultant to attach camera photos, gallery images, PDFs, Word docs, Excel sheets, or video files.',
+      steps: [
+        'Tap 📎 → Camera, Photos, or Document to attach one or more files.',
+        'PDFs, Word (.docx), and Excel (.xlsx) files are parsed directly on your phone; password-protected PDFs unlock locally on-device.',
+        'When chatting with Gemini about a very long PDF or video, Gemini automatically uploads once and uses smart page/timestamp slicing so it can zoom into exact pages or video moments cleanly without blowing up context.'
+      ]
+    },
+    ar: {
+      title: 'كيف ترفق الصور والملفات (PDF / Word / Excel) والفيديوهات الطويلة؟',
+      sub: 'فكّ ملفات PDF المحمية محليًا وتفحّص المستندات والفيديوهات الطويلة بدقة مع Gemini.',
+      body: 'اضغط 📎 داخل محادثة استشاري لإرفاق صور أو مستندات أو مقاطع فيديو.',
+      steps: [
+        'اضغط 📎 ثم اختر الكاميرا أو الصور أو مستند لإرفاق ملفاتك.',
+        'تُقرأ ملفات PDF وWord وExcel محليًا على هاتفك، وتُفكّ ملفات PDF المحمية بكلمة مرور على جهازك دون رفع كلمة السر.',
+        'عند استخدام Gemini مع ملف PDF ضخم أو فيديو طويل، يستخدم التقطيع الذكي لفحص الصفحات أو الثواني المطلوبة بدقة.'
+      ]
+    }
+  },
+  {
+    id: 'photo-editor-save-gallery',
+    cat: 'tools',
+    tags: 'photo editor blur brush redact mask crop text save gallery export محرر صور تمويه إخفاء حفظ المعرض',
+    en: {
+      title: 'How to blur sensitive info in photos & Save to Gallery',
+      sub: 'Hide private details before sending — or export clean edited photos straight to your gallery.',
+      body: 'Before sending any image to an AI, you can crop, annotate, or blur private numbers right inside the built-in Photo Editor.',
+      steps: [
+        'Attach a photo in Consultant and tap it to open the Photo Editor.',
+        'Use the «Blur brush» to obscure names, faces, or ID numbers, or add text/drawings.',
+        'Want to keep the clean edited image without sending it to chat? Tap the «Save» pill opposite «Blur brush» — it strips all editor handles cleanly and saves the final image straight to your photo gallery.'
+      ]
+    },
+    ar: {
+      title: 'كيف تموّه البيانات الحساسة في الصور وتحفظها في المعرض؟',
+      sub: 'أخفِ الأرقام والبيانات الخاصة قبل الإرسال — أو احفظ الصورة المعدّلة مباشرة في معرضك.',
+      body: 'يتيح محرر الصور المدمج قصّ الصورة أو التمويه على البيانات الخاصة أو إضافة نصوص قبل إرسالها.',
+      steps: [
+        'أرفق صورة في استشاري ثم اضغط عليها لفتح محرر الصور.',
+        'استخدم «فرشاة التمويه» لإخفاء الأسماء أو الهويات أو الأرقام الحساسة.',
+        'هل تريد حفظ الصورة المعدّلة في هاتفك دون إرسالها؟ اضغط شارة «حفظ» المقابلة لفرشاة التمويه لتُحفظ الصورة نظيفة بالكامل في المعرض.'
+      ]
+    }
+  },
+  {
+    id: 'arabic-design-cards-media',
+    cat: 'tools',
+    tags: 'design card poster arabic typography image generation video grok openai gemini بطاقة تصميم بوستر خط عربي توليد صور فيديو',
+    en: {
+      title: 'How to create crisp Arabic Design Cards, AI Images & Videos',
+      sub: 'Generate zero-typo Arabic cards natively in milliseconds, plus AI images & videos via OpenAI, Grok, or Gemini.',
+      body: 'Standard AI image generators often scramble Arabic letters — Athkari Premium solves this natively.',
+      steps: [
+        'Ask the Consultant to make an Arabic poster, card, or infographic (for example: «Design a card for the 6 virtues of Witr»). It renders crisp Amiri & Mada Arabic typography natively on-device at 1080 px in ~200 ms at $0 extra cost.',
+        'For creative AI artwork or video clips, ask normally — you can choose your preferred media house (Auto, OpenAI, Grok, or Gemini) in ⚙ → Keys.'
+      ]
+    },
+    ar: {
+      title: 'كيف تنشئ بطاقات تصميم عربية دقيقة وصورًا وفيديوهات بالذكاء الاصطناعي؟',
+      sub: 'بطاقات عربية خالية تمامًا من أخطاء الحروف خلال أجزاء من الثانية، بالإضافة لصور وفيديوهات AI.',
+      body: 'تخطئ أغلب مولّدات الصور في رسم الحروف العربية — لذلك يبنيها التطبيق أصليًا بخطوط عربية احترافية.',
+      steps: [
+        'اطلب من استشاري تصميم بطاقة أو بوستر عربي (مثلًا: «صمّم بطاقة بأوصاف الوتر الستة»)، وسيُخرجها بخطي Amiri وMada بدقة عالية خلال أجزاء من الثانية وبتكلفة صفر إضافية.',
+        'لتوليد الصور الإبداعية أو مقاطع الفيديو، اطلب مباشرة ويمكنك اختيار المزوّد المفضّل (تلقائي، OpenAI، Grok، أو Gemini) من ⚙.'
+      ]
+    }
+  },
+  {
+    id: 'code-sandbox',
+    cat: 'tools',
+    tags: 'code sandbox python chart excel csv calculation analysis download generated file صندوق كود بايثون تحليل رسم بياني',
+    en: {
+      title: 'How to run Python analysis, charts & file exports in Code Sandbox',
+      sub: 'Let Claude or ChatGPT run real calculations, crunch spreadsheets, and return downloadable charts or files.',
+      body: 'Instead of guessing math in text, Code Sandbox runs real Python code securely with your provider.',
+      steps: [
+        'Open ⚙ (Keys) and enable «Code Sandbox» (available for Claude and OpenAI).',
+        'Upload an Excel/CSV file or ask for exact calculations, financial models, charts, or formatted spreadsheets.',
+        'Any generated chart, PNG, CSV, or PDF downloads automatically as an interactive file card right in your chat.'
+      ]
+    },
+    ar: {
+      title: 'كيف تشغّل تحليلات Python والرسوم البيانية في صندوق الكود (Code Sandbox)؟',
+      sub: 'اجعل Claude أو ChatGPT يحسب بدقة ويحلّل الجداول ويعيد لك رسومًا وملفات جاهزة للتحميل.',
+      body: 'بدل التخمين الحسابي في النص، ينفّذ صندوق الكود شيفرة Python حقيقية بأمان لدى مزوّدك.',
+      steps: [
+        'افتح ⚙ (المفاتيح) وفعّل خيار «صندوق الكود / Code Sandbox» (متاح لـ Claude وOpenAI).',
+        'أرفق جدول Excel أو CSV أو اطلب حسابات دقيقة أو رسومًا بيانية.',
+        'تظهر أي ملفات أو رسوم مُنتَجة تلقائيًا كبطاقة ملف قابلة للفتح والحفظ داخل المحادثة.'
+      ]
+    }
+  },
+  {
+    id: 'voice-dictation-search-chat',
+    cat: 'tools',
+    tags: 'voice mode live talk dictation microphone read aloud tts search chat history صوت إملاء ميكروفون قراءة صوتية بحث المحادثة',
+    en: {
+      title: 'How to use Voice Mode, Dictation, Read Aloud & Search Chat',
+      sub: 'Speak hands-free with the Consultant, dictate messages, listen to replies, or search past chats.',
+      body: 'Every way to talk, listen, and locate earlier answers quickly.',
+      steps: [
+        'Tap the microphone icon beside the composer to dictate text or launch live Voice Mode (supported with OpenAI, xAI Grok, and Gemini Live keys).',
+        'Tap the speaker action on any reply bubble to hear it read aloud naturally.',
+        'Need an older answer? Open 📎 → «Search chat» to jump straight to matching messages across your history.'
+      ]
+    },
+    ar: {
+      title: 'كيف تستخدم الوضع الصوتي، الإملاء، القراءة الصوتية، والبحث في الدردشة؟',
+      sub: 'تحدث مع استشاري بصوتك، استمع للردود، وابحث فورًا داخل سجل محادثتك.',
+      body: 'كل طرق التفاعل الصوتي والوصول السريع لإجاباتك السابقة.',
+      steps: [
+        'اضغط أيقونة الميكروفون بجانب حقل الكتابة للإملاء الصوتي أو بدء المحادثة الصوتية الحية (عبر OpenAI أو Grok أو Gemini Live).',
+        'اضغط زر الاستماع على أي رد لقراءته صوتيًا بوضوح.',
+        'تبحث عن معلومة قديمة؟ افتح 📎 ← «ابحث في الدردشة» للوصول الفوري إلى الرسائل المطابقة.'
+      ]
+    }
+  },
+
+  // ── PURPLE TOOLS / بنفسج ─────────────────────────────────────────────
+  {
+    id: 'purple-tools-overview',
+    cat: 'purple',
+    tags: 'purple tools walker web browser automation assistant start task phone door a بنفسج أدوات متصفح مهمة ويب هاتف',
+    en: {
+      title: 'What is Purple Tools (بنفسج) and how to start a web task',
+      sub: 'Let your AI driver navigate real websites step by step right inside the app — on Android and iOS.',
+      body: 'Purple Tools gives your Consultant eyes and careful hands on the web, while keeping every login and irreversible button under your control.',
+      steps: [
+        'In the Consultant chat, describe the website task you want done (for example: «Open Najiz and check my powers of attorney» or «Fill out the inquiry form on example.com»).',
+        'The Consultant offers a violet Purple Tools entrance card showing the website, driver, and goal — tap Start to open the live browser window.',
+        'Watch the driver’s plan and every step in real time. You can tap Pause, Stop, or type guidance in the «Tell …» box at any moment.'
+      ]
+    },
+    ar: {
+      title: 'ما هي «بنفسج» (Purple Tools) وكيف تبدأ مهمة على الويب؟',
+      sub: 'اجعل المساعد يتصفح المواقع وينفّذ خطوة بخطوة داخل التطبيق — على أندرويد وآيفون.',
+      body: 'تمنح «بنفسج» مستشارك عينين ويدين حذرتين على الويب مع بقاء تسجيل الدخول وأي زر نهائي بيدك وحدك.',
+      steps: [
+        'في محادثة استشاري، اشرح المهمة والموقع الذي تريده (مثلًا: «افتح ناجز وتحقق من وكالاتي» أو «عبّئ نموذج التواصل في موقع …»).',
+        'تظهر لك بطاقة «بنفسج» البنفسجية موضّحةً الموقع والسائق والهدف — اضغط «ابدأ» لفتح نافذة التصفح الحية.',
+        'تابع خطة السائق وخطواته مباشرة، ويمكنك الإيقاف أو التوجيه في خانة التحدث في أي لحظة.'
+      ]
+    }
+  },
+  {
+    id: 'pair-computer-door-b',
+    cat: 'purple',
+    tags: 'computer door b chrome edge extension qr code pair wifi lan desktop أدوات الحاسوب باب الحاسوب كروم إيدج إضافة اقتران رمز',
+    en: {
+      title: 'How to pair your Computer (Chrome / Edge Extension — Door B)',
+      sub: 'Drive a dedicated browser window on your PC or Mac from your Android phone.',
+      body: 'When a site needs a full desktop screen or browser extensions, Computer Hands pairs Chrome or Microsoft Edge with your Android phone over local Wi-Fi.',
+      steps: [
+        'Install «Athkar Walker — Computer Hands» from the Chrome Web Store or Microsoft Edge Add-ons.',
+        'Click the extension icon on your computer and press «Show the pairing code» to display a one-time QR code.',
+        'On your Android phone (on the same Wi-Fi), open Purple Tools → Computer Door and scan the QR code.',
+        'The extension opens one dedicated, fenced browser window and stays strictly on the site you allow. Full details are on our Extension page.'
+      ],
+      tip: 'Need step-by-step troubleshooting for LAN pairing? Visit athkarapp.net/extension/#support.'
+    },
+    ar: {
+      title: 'كيف تقرن حاسوبك بإضافة Chrome أو Edge (باب الحاسوب)؟',
+      sub: 'وجّه نافذة متصفح مخصّصة على حاسوبك مباشرة من هاتف أندرويد.',
+      body: 'عندما يحتاج موقع إلى شاشة حاسوب كاملة، تقترن إضافة «أدوات الحاسوب» على Chrome أو Edge بهاتفك عبر الواي فاي المحلي.',
+      steps: [
+        'ثبّت إضافة «أدوات الحاسوب» (Athkar Walker — Computer Hands) من متجر Chrome أو Microsoft Edge.',
+        'اضغط أيقونة الإضافة على حاسوبك ثم «إظهار رمز الاقتران» ليظهر رمز QR لمرة واحدة.',
+        'على هاتف أندرويد (على نفس الشبكة)، افتح بنفسج ← باب الحاسوب وامسح الرمز.',
+        'تفتح الإضافة نافذة مخصّصة ومعزولة وتلتزم بالموقع الذي تسمح به فقط.'
+      ],
+      tip: 'للمزيد من التفاصيل وحل مشكلات الشبكة المحلية راجع صفحة الإضافة: athkarapp.net/extension/#support'
+    }
+  },
+  {
+    id: 'talk-switch-driver-currency',
+    cat: 'purple',
+    tags: 'tell driver chat switch model sonnet deepseek gpt cost meter currency local sar aed usd eur تحدث سائق تبديل نموذج عملة تكلفة',
+    en: {
+      title: 'How to talk to the driver, switch models mid-walk & view costs in your currency',
+      sub: 'Your «Tell …» chat bar is never blocked — steer, switch brains, and inspect costs in 100+ currencies.',
+      body: 'You stay in natural conversation with the driver throughout the entire session.',
+      steps: [
+        'Type in «Tell …» at any time — while the driver is thinking, paused, waiting on a card, or even after a goal finishes — to steer, correct, or give a follow-up task.',
+        'Tap the driver chip (e.g. «⇄ Sonnet 5.5 ▾») beneath the Purple Tools WordMark to switch between Claude, ChatGPT, and DeepSeek mid-session without losing the open page.',
+        'Tap the live cost readout (e.g. «~$0.11») to inspect round-by-round token spend converted to your chosen local currency (Gulf pegs offline + 100+ world currencies).'
+      ]
+    },
+    ar: {
+      title: 'كيف تتحدث مع السائق، وتبدّل النموذج أثناء الجلسة، وتعرض التكلفة بعملتك؟',
+      sub: 'خانة التحدث مفتوحة دائمًا — وجّه السائق، بدّل العقل، وتابع التكلفة بأكثر من 100 عملة.',
+      body: 'تبقى في حوار مباشر ومفتوح مع السائق طوال الجلسة.',
+      steps: [
+        'اكتب في خانة التحدث مع السائق في أي وقت — أثناء العمل أو الإيقاف أو حتى بعد انتهاء الهدف — لتوجيهه أو إعطائه مهمة تالية.',
+        'اضغط شارة السائق أسفل شعار «بنفسج» (مثل «⇄ Sonnet 5.5 ▾») للتبديل بين Claude وChatGPT وDeepSeek دون إغلاق الصفحة.',
+        'اضغط عدّاد التكلفة الحي لعرض التفصيل محوّلًا إلى عملتك المحلية (العملات الخليجية دون إنترنت وأكثر من 100 عملة عالمية).'
+      ]
+    }
+  },
+  {
+    id: 'confirm-card-spotlight',
+    cat: 'purple',
+    tags: 'confirm submit button spotlight ring highlight irreversible back out safety موافقة تأكيد زر نهائي تحديد إبراز تراجع أمان',
+    en: {
+      title: 'How Confirmation Cards & Button Spotlights protect you',
+      sub: 'Nothing irreversible is ever pressed without your tap — and the exact button glows on the page.',
+      body: 'Whenever the driver reaches a final action (Submit, Publish, Pay, Send, Confirm, Delete), the engine halts automatically.',
+      steps: [
+        'A Confirmation Card rises showing the exact button name, the live website domain, the row/section context, and the driver’s stated reason.',
+        'At the same time, a crisp two-tone spotlight ring highlights the exact button right on the page so you see with your own eyes what will be pressed.',
+        'Tap «Confirm» to allow that single press, tap «Back out» to stop it, or type a note to send the driver another way.'
+      ]
+    },
+    ar: {
+      title: 'كيف تحميك بطاقة التأكيد والحلقة المضيئة على الزر؟',
+      sub: 'لا يُضغط أي زر نهائي دون موافقتك — وتُبرز حلقة واضحة الزر نفسه على الصفحة.',
+      body: 'كلما وصل السائق إلى زر نهائي (إرسال، نشر، دفع، حذف، اعتماد)، يتوقف المحرك تلقائيًا.',
+      steps: [
+        'تظهر بطاقة التأكيد موضّحةً اسم الزر الفعلي، واسم الموقع الحالي، وسياق السطر، وسبب السائق.',
+        'في اللحظة نفسها، تحيط حلقة ضوئية واضحة بالزر المستهدف على الصفحة لتراه بعينك قبل الموافقة.',
+        'اضغط «أؤكد» لتنفيذ تلك الضغطة وحدها، أو «تراجع» لإلغائها، أو وجّه السائق لخيار آخر.'
+      ]
+    }
+  },
+  {
+    id: 'background-walking-w5',
+    cat: 'purple',
+    tags: 'background walking pause on leave keep walking pocket notification w5 مشي خلفية إيقاف عند المغادرة متابعة إشعار',
+    en: {
+      title: 'How to let Purple Tools keep walking in the background',
+      sub: 'Switch between «Pause on leave» (default) and «Keep walking» with pocket notifications.',
+      body: 'Choose whether Purple Tools pauses when you switch apps or keeps working and alerts you when it needs your hand.',
+      steps: [
+        'Open Consultant → ⚙ (Keys) and scroll to «Background walking (Purple Tools)».',
+        '«Pause on leave» (default) pauses safely whenever you minimize the app.',
+        'Choose «Keep walking» if you want it to continue while you switch apps — you will receive a discreet notification the moment it finishes or needs your confirmation or login.'
+      ]
+    },
+    ar: {
+      title: 'كيف تجعل «بنفسج» تواصل العمل في الخلفية؟',
+      sub: 'اختر بين «إيقاف عند المغادرة» (الافتراضي) أو «مواصلة العمل» مع إشعارات فورية.',
+      body: 'تحكّم فيما إذا كانت الجلسة تتوقف مؤقتًا عند مغادرة التطبيق أو تكمل عملها وتنبهك عند الحاجة.',
+      steps: [
+        'افتح استشاري ← ⚙ (المفاتيح) ثم انتقل إلى «العمل في الخلفية (بنفسج)».',
+        'الخيار الافتراضي «إيقاف عند المغادرة» يوقف الجلسة بأمان فور خروجك من التطبيق.',
+        'اختر «مواصلة العمل» ليكمل السائق مهمته أثناء تنقلك بين التطبيقات، وسيصلك إشعار فوري عند الانتهاء أو عند طلب تأكيدك.'
+      ]
+    }
+  },
+  {
+    id: 'logins-captcha-cloudflare',
+    cat: 'purple',
+    tags: 'login password otp sms captcha cloudflare turnstile human check chrome handoff تسجيل دخول كلمة مرور كابتشا كلاودفلير تحقق بشري',
+    en: {
+      title: 'How Logins, OTPs, CAPTCHAs & Cloudflare Turnstile work',
+      sub: 'Why the driver hands sensitive checks to you upfront — and what to do when Cloudflare blocks embedded browsers.',
+      body: 'By design, Purple Tools never types passwords, SMS codes, payment cards, or human-verification puzzles.',
+      steps: [
+        'On any sign-in screen or CAPTCHA, the driver pauses cleanly so you can sign in or solve the puzzle with your own hands, then tap «I’m in — continue».',
+        'If a website uses a Cloudflare Turnstile checkpoint that blocks embedded mobile browsers from submitting, Purple Tools detects it upfront right away (before wasting your time filling a long form) and advises completing it via Computer Door (Android) or Chrome/Safari.'
+      ]
+    },
+    ar: {
+      title: 'كيف يتعامل التطبيق مع تسجيل الدخول والكابتشا وCloudflare Turnstile؟',
+      sub: 'لماذا يترك لك السائق التحقق البشري وكلمات المرور — وماذا تفعل عند بوابات Cloudflare.',
+      body: 'بتصميم أمان ثابت، لا يكتب السائق كلمات المرور أو رموز OTP أو البطاقات البنكية أو الكابتشا أبدًا.',
+      steps: [
+        'عند أي صفحة دخول أو كابتشا، يتوقف السائق لتسجّل الدخول أو تحل التحقق بيدك ثم تضغط «أكملت — تابع».',
+        'إذا كان الموقع يضع بوابة Cloudflare Turnstile تمنع المتصفحات المدمجة من الإرسال، يكتشفها التطبيق مبكرًا قبل تعبئة النموذج وينصحك بإكمالها عبر باب الحاسوب (على أندرويد) أو عبر Chrome/Safari.'
+      ]
+    }
+  },
+
+  // ── KEYS, PRIVACY & BACKUP ───────────────────────────────────────────
+  {
+    id: 'chat-id-masking',
+    cat: 'privacy',
+    tags: 'id masking privacy national id iqama emirates iban credit card redact swap cr commercial registration إخفاء هوية خصوصية إقامة آيبان بطاقة بنكية سجل تجاري',
+    en: {
+      title: 'How to turn on automatic Chat ID Masking',
+      sub: 'Mask National IDs, Iqamas, IBANs, and card numbers before they leave your phone — and restore them seamlessly in replies.',
+      body: 'Chat ID Masking protects your sensitive numbers before any message reaches an AI provider.',
+      steps: [
+        'Open Consultant → ⚙ (Keys) and enable «Chat ID Masking».',
+        'Before sending, your phone automatically swaps Saudi National ID / Iqama, Emirates ID, IBANs, and payment card numbers into neutral placeholders like [ID_1], [IBAN_1], and [CARD_1].',
+        'When the reply returns (or generates a document), your phone restores the real values locally for your eyes only. Commercial Registration (CR) numbers are smartly spared so business letters stay intact.'
+      ]
+    },
+    ar: {
+      title: 'كيف تفعّل «إخفاء الهويات التلقائي» في المحادثة؟',
+      sub: 'يُخفي أرقام الهوية والإقامة والآيبان والبطاقات قبل مغادرتها هاتفك ويعيدها لك محليًا في الرد.',
+      body: 'يحمي «إخفاء الهويات» أرقامك الحساسة قبل وصول رسالتك إلى أي مزوّد ذكاء اصطناعي.',
+      steps: [
+        'افتح استشاري ← ⚙ (المفاتيح) وفعّل «إخفاء الهويات التلقائي».',
+        'قبل الإرسال، يستبدل هاتفك رقم الهوية الوطنية/الإقامة والهوية الإماراتية والآيبان والبطاقات البنكية برموز محايدة مثل [ID_1] و[IBAN_1].',
+        'عندما يصل الرد أو المستند، يعيد هاتفك القيم الأصلية محليًا لعينيك وحدك، بينما يُستثنى رقم السجل التجاري تلقائيًا لتبقى الخطابات التجارية دقيقة.'
+      ]
+    }
+  },
+  {
+    id: 'manual-backup-restore',
+    cat: 'privacy',
+    tags: 'backup restore export import json keys balances transfer phone android iphone نسخ احتياطي استعادة تصدير استيراد مفاتيح نقل جهاز',
+    en: {
+      title: 'How to Export & Restore your User-Held Backup (transfer to a new phone)',
+      sub: 'Move all your API keys, balances, and optional chat history safely — even between Android and iPhone.',
+      body: 'Because Athkari Premium keeps no user accounts or servers, your User-Held Backup puts full portability in your own hands.',
+      steps: [
+        'Open Consultant → ⚙ (Keys) → scroll to Backup & Restore → tap «Export backup».',
+        'Choose whether to include your API keys and balances alone, or your full chat history as well, then save the JSON file somewhere safe (iCloud Drive, Files, or encrypted storage).',
+        'On your new phone (Android or iPhone), open Consultant → ⚙ → «Restore backup» and pick that file — it merges safely without wiping your existing setup.'
+      ]
+    },
+    ar: {
+      title: 'كيف تصدّر وتستعيد «النسخة بيدك» (أو تنقل مفاتيحك لهاتف جديد)؟',
+      sub: 'انقل مفاتيح API والأرصدة والمحادثة بأمان — حتى بين أندرويد وآيفون.',
+      body: 'لأن التطبيق لا يعتمد على حسابات أو خوادم لنا، تمنحك «النسخة بيدك» حرية كاملة في حفظ ونقل بياناتك.',
+      steps: [
+        'افتح استشاري ← ⚙ (المفاتيح) ← النسخ الاحتياطي والاستعادة ← اضغط «تصدير نسخة».',
+        'اختر تصدير المفاتيح والأرصدة فقط أو مع سجل المحادثة كاملًا، واحفظ ملف JSON في مكان آمن.',
+        'على هاتفك الجديد (أندرويد أو آيفون)، افتح ⚙ ← «استعادة نسخة» واختر الملف ليُدمج بأمان.'
+      ]
+    }
+  },
+  {
+    id: 'cloud-vs-local-privacy',
+    cat: 'privacy',
+    tags: 'privacy data local storage google drive backup security policy خصوصية بيانات تخزين محلي جوجل درايف أمان',
+    en: {
+      title: 'Where your data lives: Local Storage vs Cloud Backup',
+      sub: 'Zero Athkari servers, zero ads, and strict separation between cloud chat backup and your API keys.',
+      body: 'Everything you count, read, and configure stays on your own phone by default.',
+      steps: [
+        'Counts, streaks, Quran marks, settings, and chats are stored locally on your device.',
+        'Optional Google Drive automatic backup stores chat history only — it NEVER uploads your API keys, balances, or subscription secrets.',
+        'Read our full transparent policies anytime: Android Privacy Policy and iOS Privacy Policy linked in the footer of athkarapp.net.'
+      ]
+    },
+    ar: {
+      title: 'أين تُحفظ بياناتك؟ التخزين المحلي مقابل النسخ السحابي',
+      sub: 'بلا خوادم لنا، وبلا إعلانات، مع فصل تام بين النسخ السحابي ومفاتيحك.',
+      body: 'كل أذكارك وإعداداتك ومحادثاتك تعيش محليًا على هاتفك افتراضيًا.',
+      steps: [
+        'تُحفظ التسبيحات والسلاسل وعلامات القرآن والمحادثات محليًا على جهازك.',
+        'النسخة السحابية التلقائية على Google Drive تحفظ المحادثة فقط ولا ترفع مفاتيح API ولا الأرصدة أبدًا.',
+        'يمكنك مراجعة سياسة الخصوصية الكاملة لأندرويد وآيفون في أي وقت من أسفل موقع athkarapp.net.'
+      ]
+    }
+  },
+  {
+    id: 'redeem-subscription-support',
+    cat: 'privacy',
+    tags: 'redeem code subscription premium manage cancel contact support email اشتراك كود رمز تفعيل دعم تواصل بريد',
+    en: {
+      title: 'How to redeem a code, manage your subscription & contact support',
+      sub: 'Activate gift/promo codes, review your plan in the App Store or Google Play, or reach us directly.',
+      body: 'Subscriptions are managed transparently through Apple App Store or Google Play.',
+      steps: [
+        'Open the Prayer tab and scroll to the bottom links («Have a code? Redeem» or «Manage subscription» inside the Prayer Times card).',
+        'Tap «Have a code? Redeem» to enter a store promo or gift code directly in Google Play or the App Store.',
+        'Need help with billing, a bug, or a feature request? Email saud@athkarapp.net anytime.'
+      ]
+    },
+    ar: {
+      title: 'كيف تفعّل رمزًا ترويجيًا، وتدير اشتراكك، وتتواصل مع الدعم؟',
+      sub: 'تفعيل الأكواد، وإدارة الاشتراك عبر متجر التطبيقات، أو مراسلتنا مباشرة.',
+      body: 'تُدار الاشتراكات بشفافية كاملة عبر App Store أو Google Play.',
+      steps: [
+        'افتح تبويب «الصلاة» وتوجّه للروابط في الأسفل («لديك رمز؟ استردّه») أو زر «إدارة الاشتراك» في بطاقة مواقيت الصلاة.',
+        'اضغط «استرداد رمز» لإدخال أي كود هدية أو ترويج عبر المتجر مباشرة.',
+        'لأي مساعدة أو اقتراح أو بلاغ عن خلل، راسلنا في أي وقت على saud@athkarapp.net.'
+      ]
+    }
+  }
+];
+
+const html = document.documentElement;
+const input = document.getElementById('q');
+const clearBtn = document.getElementById('clear');
+const suggBox = document.getElementById('suggestions');
+const catsEl = document.getElementById('cats');
+const resultsEl = document.getElementById('results');
+const statusEl = document.getElementById('status');
+const emptyEl = document.getElementById('empty');
+const toggleAllBtn = document.getElementById('toggleAll');
+const resetBtn = document.getElementById('resetBtn');
+
+let activeCat = 'all';
+let query = '';
+let allExpanded = false;
+
+function isAr() { return html.lang === 'ar'; }
+
+// Normalize Arabic diacritics, Alef variants, Taa Marbuta, Alif Maqsura & Arabic-Indic digits for instant forgiving search
+function norm(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي')
+    .replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+// Highlight matched words safely inside visible prose
+function highlight(text, rawTokens) {
+  if (!rawTokens.length) return esc(text);
+  const safe = esc(text);
+  const patterns = rawTokens
+    .filter(t => t.length >= 1)
+    .map(t => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .map(t => t.replace(/ا/g, '[اأإآٱ]').replace(/ه/g, '[هة]').replace(/ي/g, '[يى]'));
+  if (!patterns.length) return safe;
+  try {
+    const re = new RegExp('(' + patterns.join('|') + ')', 'gi');
+    return safe.replace(re, '<mark>$1</mark>');
+  } catch (_) {
+    return safe;
+  }
+}
+
+function scoreGuide(g, qNorm, tokens) {
+  if (!qNorm) return 1;
+  const cur = isAr() ? g.ar : g.en;
+  const other = isAr() ? g.en : g.ar;
+  const titleN = norm(cur.title);
+  const subN = norm(cur.sub);
+  const bodyN = norm(cur.body + ' ' + cur.steps.join(' ') + ' ' + (cur.tip || ''));
+  const otherN = norm(other.title + ' ' + other.sub + ' ' + g.tags);
+  const full = titleN + ' ' + subN + ' ' + bodyN + ' ' + otherN;
+
+  // Every typed word/letter token must match somewhere (dynamic progressive narrowing)
+  for (const tk of tokens) {
+    if (!full.includes(tk)) return 0;
+  }
+  let score = 0;
+  if (titleN.startsWith(qNorm)) score += 120;
+  if (titleN.includes(qNorm)) score += 70;
+  if (subN.includes(qNorm)) score += 40;
+  for (const tk of tokens) {
+    if (titleN.split(' ').some(w => w.startsWith(tk))) score += 35;
+    else if (titleN.includes(tk)) score += 22;
+    if (subN.includes(tk)) score += 14;
+    if (norm(g.tags).includes(tk)) score += 12;
+    if (bodyN.includes(tk)) score += 8;
+    if (otherN.includes(tk)) score += 5;
+  }
+  return score;
+}
+
+function renderCats() {
+  catsEl.innerHTML = '';
+  for (const c of CATEGORIES) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cat';
+    b.setAttribute('aria-pressed', String(activeCat === c.id));
+    b.textContent = c.ico + ' ' + (isAr() ? c.ar : c.en);
+    b.addEventListener('click', () => {
+      activeCat = c.id;
+      renderCats();
+      render();
+    });
+    catsEl.appendChild(b);
+  }
+}
+
+function render() {
+  const ar = isAr();
+  input.placeholder = ar
+    ? 'ابحث بأي حرف أو كلمة… (مثل: مفتاح، قبلة، قرآن، بنفسج، نسخة، أذان، سيري)'
+    : 'Search any letter, feature, or question… (e.g. API key, Qibla, Quran, Purple Tools, backup, Siri)';
+  clearBtn.classList.toggle('show', query.length > 0);
+
+  const qNorm = norm(query);
+  const tokens = qNorm ? qNorm.split(' ').filter(Boolean) : [];
+
+  const matched = [];
+  for (const g of GUIDES) {
+    if (activeCat !== 'all' && g.cat !== activeCat) continue;
+    const sc = scoreGuide(g, qNorm, tokens);
+    if (sc > 0) matched.push({ g, sc });
+  }
+  if (qNorm) matched.sort((a, b) => b.sc - a.sc);
+
+  // Instant suggestions strip while typing (top 5 quick-jump matches)
+  if (qNorm && matched.length > 0) {
+    suggBox.innerHTML = '';
+    const lbl = document.createElement('span');
+    lbl.className = 'sugg-label';
+    lbl.textContent = ar ? 'هل تبحث عن:' : 'Quick jump:';
+    suggBox.appendChild(lbl);
+    for (const item of matched.slice(0, 5)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sugg-btn';
+      btn.textContent = (ar ? item.g.ar.title : item.g.en.title).replace(/^How to /i, '').replace(/^كيف /, '');
+      btn.addEventListener('click', () => {
+        const det = document.getElementById(item.g.id);
+        if (det) {
+          det.open = true;
+          det.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+      suggBox.appendChild(btn);
+    }
+    suggBox.classList.add('show');
+  } else {
+    suggBox.classList.remove('show');
+    suggBox.innerHTML = '';
+  }
+
+  // Status line
+  if (qNorm) {
+    statusEl.textContent = ar
+      ? `عرض ${matched.length} من ${GUIDES.length} دليل لـ «${query.trim()}»`
+      : `Showing ${matched.length} of ${GUIDES.length} guides for “${query.trim()}”`;
+  } else {
+    statusEl.textContent = ar
+      ? `${matched.length} دليل استخدام واضح ومرتّب`
+      : `${matched.length} step-by-step guides`;
+  }
+
+  emptyEl.classList.toggle('show', matched.length === 0);
+  resultsEl.innerHTML = '';
+
+  const catMap = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
+  const autoOpen = Boolean(qNorm && matched.length <= 4);
+
+  if (qNorm) {
+    // Ranked flat list when actively searching so best matches appear first
+    const sec = document.createElement('section');
+    sec.className = 'group';
+    const list = document.createElement('div');
+    list.className = 'list';
+    for (const { g } of matched) list.appendChild(buildCard(g, catMap[g.cat], tokens, autoOpen));
+    sec.appendChild(list);
+    resultsEl.appendChild(sec);
+  } else {
+    // Grouped by topic when browsing
+    for (const c of CATEGORIES.slice(1)) {
+      const items = matched.filter(m => m.g.cat === c.id);
+      if (!items.length) continue;
+      const sec = document.createElement('section');
+      sec.className = 'group';
+      const head = document.createElement('div');
+      head.className = 'group-head';
+      head.innerHTML = `<h2><span>${c.ico}</span><span>${esc(ar ? c.ar : c.en)}</span></h2><span class="group-count">${items.length}</span>`;
+      sec.appendChild(head);
+      const list = document.createElement('div');
+      list.className = 'list';
+      for (const { g } of items) list.appendChild(buildCard(g, c, tokens, allExpanded));
+      sec.appendChild(list);
+      resultsEl.appendChild(sec);
+    }
+  }
+  syncToggleAll();
+}
+
+function buildCard(g, cat, tokens, shouldOpen) {
+  const ar = isAr();
+  const data = ar ? g.ar : g.en;
+  const det = document.createElement('details');
+  det.className = 'guide';
+  det.id = g.id;
+  if (shouldOpen || location.hash === '#' + g.id) det.open = true;
+
+  const sum = document.createElement('summary');
+  sum.innerHTML = `
+    <span class="sum-text">
+      <span class="sum-title">${highlight(data.title, tokens)}</span>
+      <span class="sum-sub">${highlight(data.sub, tokens)}</span>
+    </span>
+    <span class="sum-tag">${cat.ico} ${esc(ar ? cat.ar : cat.en)}</span>`;
+  det.appendChild(sum);
+
+  const body = document.createElement('div');
+  body.className = 'guide-body';
+  const stepsHtml = data.steps.map(st => `<li>${highlight(st, tokens)}</li>`).join('');
+  body.innerHTML = `<p>${highlight(data.body, tokens)}</p><ol>${stepsHtml}</ol>` +
+    (data.tip ? `<div class="tip">${highlight(data.tip, tokens)}</div>` : '');
+
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'copy-link';
+  copy.textContent = ar ? '🔗 نسخ رابط هذا الدليل' : '🔗 Copy link to this guide';
+  copy.addEventListener('click', () => {
+    const url = location.origin + location.pathname + '#' + g.id;
+    history.replaceState(null, '', '#' + g.id);
+    if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+    copy.textContent = ar ? '✓ تم نسخ الرابط' : '✓ Link copied';
+    setTimeout(() => { copy.textContent = ar ? '🔗 نسخ رابط هذا الدليل' : '🔗 Copy link to this guide'; }, 1800);
+  });
+  body.appendChild(copy);
+  det.appendChild(body);
+  det.addEventListener('toggle', syncToggleAll);
+  return det;
+}
+
+function syncToggleAll() {
+  const items = resultsEl.querySelectorAll('details.guide');
+  const openAll = items.length > 0 && Array.from(items).every(d => d.open);
+  allExpanded = openAll;
+  toggleAllBtn.setAttribute('aria-expanded', String(openAll));
+  toggleAllBtn.textContent = isAr()
+    ? (openAll ? 'طيّ الكل' : 'فتح الكل')
+    : (openAll ? 'Collapse all' : 'Expand all');
+}
+
+toggleAllBtn.addEventListener('click', () => {
+  const expand = toggleAllBtn.getAttribute('aria-expanded') !== 'true';
+  resultsEl.querySelectorAll('details.guide').forEach(d => { d.open = expand; });
+  syncToggleAll();
+});
+
+input.addEventListener('input', () => {
+  query = input.value;
+  render();
+});
+
+clearBtn.addEventListener('click', () => {
+  query = '';
+  input.value = '';
+  input.focus();
+  render();
+});
+
+resetBtn.addEventListener('click', () => {
+  query = '';
+  input.value = '';
+  activeCat = 'all';
+  renderCats();
+  render();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== input && !e.metaKey && !e.ctrlKey) {
+    e.preventDefault();
+    input.focus();
+  } else if (e.key === 'Escape' && document.activeElement === input && query) {
+    query = '';
+    input.value = '';
+    render();
+  }
+});
+
+function setLang(l) {
+  html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
+  try { localStorage.setItem('lang', l); } catch (e) {}
+  renderCats();
+  render();
+}
+
+const params = new URLSearchParams(location.search);
+if (params.get('q')) {
+  query = params.get('q');
+  input.value = query;
+}
+let startLang = 'en';
+try { startLang = params.get('lang') || localStorage.getItem('lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
+setLang(startLang === 'ar' ? 'ar' : 'en');
+
+document.getElementById('lang').addEventListener('click', () => setLang(html.lang === 'ar' ? 'en' : 'ar'));
+
+// Deep-link scroll on load if URL carries #guide-id
+if (location.hash) {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && target.tagName === 'DETAILS') {
+    target.open = true;
+    setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+  }
+}
+</script>
+</body>
+</html>
