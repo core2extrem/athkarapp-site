@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Athkar Walker — Computer Hands · Purple Tools Extension</title>
+<meta name="description" content="Official companion browser extension for Athkari Premium (Purple Tools / Computer Hands) on Chrome and Microsoft Edge — encrypted local pairing, site-fenced, and always under your confirmation.">
+<link rel="icon" href="../img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fbf8f2; --surface: #ffffff; --ink: #14161f; --soft: #3c4152; --line: #e7e1d4;
+    --accent: #0f5c4a; --accent-ink: #ffffff; --gold: #8a6416; --chip: #f2ede1;
+    --violet: #6d28d9; --violet-soft: rgba(109, 40, 217, 0.09); --violet-border: rgba(109, 40, 217, 0.25);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1114; --surface: #151b20; --ink: #f2efe8; --soft: #c9c5bb; --line: #263038;
+      --accent: #5fd0b0; --accent-ink: #06231c; --gold: #e2bd6b; --chip: #1c2429;
+      --violet: #c084fc; --violet-soft: rgba(192, 132, 252, 0.12); --violet-border: rgba(192, 132, 252, 0.32);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 "Inter", system-ui, sans-serif; }
+  html[lang="ar"] body { font-family: "Noto Naskh Arabic", "Geeza Pro", serif; font-size: 17px; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent);
+           backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 12px; flex-wrap: wrap; padding: 8px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; }
+  .brand img { width: 34px; height: 34px; border-radius: 9px; }
+  .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .navlink { text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: var(--soft); }
+  .navlink:hover, .navlink[aria-current="page"] { background: var(--chip); color: var(--ink); }
+  .lang { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px;
+          padding: 7px 14px; font: inherit; font-size: 14px; cursor: pointer; }
+
+  .hero { padding: 56px 0 40px; max-width: 780px; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+           background: var(--violet-soft); border: 1px solid var(--violet-border); color: var(--violet);
+           font-size: 13px; font-weight: 600; margin-bottom: 18px; }
+  h1 { font-family: "Fraunces", Georgia, serif; font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; margin: 0 0 16px; }
+  html[lang="ar"] h1, html[lang="ar"] h2 { font-family: "Noto Naskh Arabic", serif; line-height: 1.35; }
+  .lead { font-size: 18px; color: var(--soft); margin: 0 0 26px; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; }
+  .store { display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px;
+           background: var(--ink); color: var(--bg); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .store.secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .store small { display: block; font-weight: 400; font-size: 11px; opacity: .82; }
+  .meta { margin-top: 16px; font-size: 14px; color: var(--soft); }
+
+  section { padding: 42px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: "Fraunces", Georgia, serif; font-size: clamp(24px, 3.8vw, 34px); margin: 0 0 18px; }
+  .sub { color: var(--soft); margin: -8px 0 22px; max-width: 58ch; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--soft); font-size: 15px; }
+  .step-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 999px;
+              background: var(--violet-soft); border: 1px solid var(--violet-border); color: var(--violet);
+              font-weight: 700; font-size: 14px; margin-bottom: 10px; }
+  .ico { font-size: 22px; display: block; margin-bottom: 8px; }
+
+  .faq { display: grid; gap: 10px; max-width: 820px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+  summary { list-style: none; cursor: pointer; font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸"; color: var(--violet); font-size: 14px; flex-shrink: 0; display: inline-block; }
+  html[dir="rtl"] summary::before { transform: scaleX(-1); }
+  details[open] > summary::before { transform: rotate(90deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    summary::before { transition: transform 0.18s ease; }
+  }
+  details > .ans { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--soft); font-size: 15px; }
+  details > .ans p { margin: 0 0 8px; }
+  details > .ans p:last-child { margin-bottom: 0; }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .pill { background: var(--chip); border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px;
+          text-decoration: none; font-size: 15px; font-weight: 500; }
+  .pill:hover { border-color: var(--violet-border); }
+  footer { padding: 30px 0 50px; color: var(--soft); font-size: 14px; border-top: 1px solid var(--line); }
+
+  [data-ar] { display: none !important; }
+  html[lang="ar"] [data-en] { display: none !important; }
+  html[lang="ar"] [data-ar] { display: revert !important; }
+  html[lang="ar"] .store small[data-ar] { display: block !important; }
+
+  @media (max-width: 820px) {
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 34px; }
+  }
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img src="../img/icon.png" alt=""><span data-en>Athkari Premium</span><span data-ar>اذكاري بريميوم</span></a>
+  <nav class="nav" aria-label="Primary">
+    <a class="navlink" href="../"><span data-en>Home</span><span data-ar>الرئيسية</span></a>
+    <a class="navlink" href="./" aria-current="page"><span data-en>Extension</span><span data-ar>الإضافة</span></a>
+    <a class="navlink" href="../help/"><span data-en>Help</span><span data-ar>المساعدة</span></a>
+    <button class="lang" id="lang" type="button"><span data-en>العربية</span><span data-ar>English</span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="badge"><span data-en>◆ Purple Tools · Computer Hands</span><span data-ar>◆ بنفسج · أدوات الحاسوب</span></div>
+    <h1>
+      <span data-en>Athkar Walker — Computer Hands</span>
+      <span data-ar>أدوات الحاسوب — بنفسج</span>
+    </h1>
+    <p class="lead">
+      <span data-en>Your phone is the brain; your computer browser is the hands. Pair Chrome or Microsoft Edge with Athkari Premium over your local Wi-Fi so the assistant can read pages and help step by step inside one dedicated, fenced browser window — always under your confirmation.</span>
+      <span data-ar>هاتفك هو العقل، ومتصفح حاسوبك هو اليدان. أقرن Chrome أو Microsoft Edge بتطبيق اذكاري بريميوم عبر شبكتك المحلية ليساعدك المساعد خطوة بخطوة داخل نافذة مخصّصة ومقيّدة بالموقع الذي تسمح به فقط — وبموافقتك قبل أي إجراء نهائي.</span>
+    </p>
+    <div class="stores">
+      <a class="store" href="https://chromewebstore.google.com/detail/pjhfkfchdjmodefchjbnefffebabhnah" target="_blank" rel="noopener">
+        <span><small data-en>Available on</small><small data-ar>متوفرة على</small>Chrome Web Store</span>
+      </a>
+      <a class="store" href="https://microsoftedge.microsoft.com/addons/detail/jjjjlhaabmiifmhllkblcmjnlijcccak" target="_blank" rel="noopener">
+        <span><small data-en>Available on</small><small data-ar>متوفرة على</small>Microsoft Edge Add-ons</span>
+      </a>
+      <a class="store secondary" href="#support">
+        <span><span data-en>Pairing help &amp; support</span><span data-ar>مساعدة الاقتران والدعم</span></span>
+      </a>
+    </div>
+    <p class="meta">
+      <span data-en>Requires Athkari Premium on Android · Same local Wi-Fi network · Bring your own AI API key</span>
+      <span data-ar>تتطلب تطبيق اذكاري بريميوم على أندرويد · نفس شبكة الواي فاي المحلية · بمفتاحك الخاص للذكاء الاصطناعي</span>
+    </p>
+  </div>
+
+  <section aria-labelledby="setup-heading">
+    <h2 id="setup-heading"><span data-en>Pair in three steps</span><span data-ar>الاقتران في ثلاث خطوات</span></h2>
+    <div class="grid">
+      <div class="card">
+        <span class="step-num">1</span>
+        <h3><span data-en>Install on Chrome or Edge</span><span data-ar>ثبّت الإضافة على Chrome أو Edge</span></h3>
+        <p><span data-en>Add Athkar Walker — Computer Hands from the Chrome Web Store or Microsoft Edge Add-ons, then click its toolbar icon to open the pairing page.</span><span data-ar>أضف «أدوات الحاسوب» من متجر Chrome أو Microsoft Edge، ثم اضغط أيقونتها في شريط المتصفح لفتح صفحة الاقتران.</span></p>
+      </div>
+      <div class="card">
+        <span class="step-num">2</span>
+        <h3><span data-en>Show the one-time QR code</span><span data-ar>اعرض رمز الاقتران لمرة واحدة</span></h3>
+        <p><span data-en>Press «Show the pairing code» on your computer. The extension generates a fresh end-to-end encrypted pairing code right on your device.</span><span data-ar>اضغط «إظهار رمز الاقتران» على حاسوبك، وستولّد الإضافة رمزًا مشفّرًا جديدًا لمرة واحدة على جهازك مباشرة.</span></p>
+      </div>
+      <div class="card">
+        <span class="step-num">3</span>
+        <h3><span data-en>Scan from Athkari Premium</span><span data-ar>امسحه من تطبيق اذكاري بريميوم</span></h3>
+        <p><span data-en>Open the Consultant in Athkari Premium on Android, choose Purple Tools → Computer Door, and scan the QR code. You are ready to go.</span><span data-ar>افتح «استشاري» في تطبيق اذكاري بريميوم على أندرويد، اختر بنفسج ← باب الحاسوب، وامسح الرمز لتبدأ فورًا.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="limits-heading">
+    <h2 id="limits-heading"><span data-en>Built-in safety and privacy</span><span data-ar>حدود الأمان والخصوصية الثابتة</span></h2>
+    <p class="sub"><span data-en>The extension does nothing on its own and enforces strict guardrails in every session.</span><span data-ar>لا تعمل الإضافة من تلقاء نفسها أبدًا، وتطبّق قواعد حماية صارمة في كل جلسة.</span></p>
+    <div class="grid">
+      <div class="card"><span class="ico">🔐</span><h3><span data-en>Encrypted local link</span><span data-ar>اتصال محلي مشفّر</span></h3><p><span data-en>Traffic between your phone and computer is end-to-end encrypted on your own network. We run no relay servers and store none of your browsing data.</span><span data-ar>الاتصال بين هاتفك وحاسوبك مشفّر طرفًا لطرف على شبكتك المحلية؛ لا نملك خوادم وسيطة ولا نحفظ بيانات تصفحك.</span></p></div>
+      <div class="card"><span class="ico">🚧</span><h3><span data-en>Site-fenced in memory</span><span data-ar>مقيّدة بالموقع المسموح فقط</span></h3><p><span data-en>Acts only inside one dedicated window on the site you explicitly allow for the task. Permissions stay in memory only — never written to disk.</span><span data-ar>تعمل داخل نافذة واحدة مخصّصة للموقع الذي تسمح به للمهمة فقط، وتُحفظ الأذونات في الذاكرة لا على القرص.</span></p></div>
+      <div class="card"><span class="ico">🪪</span><h3><span data-en>Logins and IDs stay yours</span><span data-ar>الدخول والهوية بيدك وحدك</span></h3><p><span data-en>Passwords, one-time codes, CAPTCHAs, payment cards, and identity boxes are never typed by the assistant. Login pages stay strictly in your hands.</span><span data-ar>لا يكتب المساعد كلمات المرور ولا رموز التحقق ولا الكابتشا ولا بطاقات الدفع، وتبقى صفحات الدخول بيدك وحدك.</span></p></div>
+      <div class="card"><span class="ico">✅</span><h3><span data-en>Confirmation before submits</span><span data-ar>موافقتك قبل أي إجراء نهائي</span></h3><p><span data-en>Before any irreversible action (Submit, Publish, Pay, Send, Delete), the app pauses, names the exact button, and waits for your explicit confirmation.</span><span data-ar>قبل أي زر نهائي (إرسال، نشر، دفع، حذف)، يتوقف التطبيق ويعرض اسم الزر بوضوح وينتظر تأكيدك.</span></p></div>
+      <div class="card"><span class="ico">🖐️</span><h3><span data-en>Instant manual takeover</span><span data-ar>استلام يدوي فوري</span></h3><p><span data-en>Clicking the browser window on your computer, or tapping Pause or Stop on your phone, stops automation immediately.</span><span data-ar>نقرتك داخل نافذة المتصفح أو ضغط «إيقاف مؤقت» أو «إيقاف» على هاتفك يوقف التنفيذ في اللحظة نفسها.</span></p></div>
+      <div class="card"><span class="ico">🧱</span><h3><span data-en>Fixed local operations only</span><span data-ar>عمليات محلية ثابتة فقط</span></h3><p><span data-en>The phone can only request predefined named operations bundled inside the reviewed extension package. Unknown commands are refused and no remote code is ever fetched.</span><span data-ar>لا يطلب الهاتف إلا عمليات مسمّاة وثابتة داخل حزمة الإضافة نفسها؛ أي أمر مجهول يُرفض ولا يُجلب أي كود خارجي أبدًا.</span></p></div>
+    </div>
+  </section>
+
+  <section id="support" aria-labelledby="support-heading">
+    <h2 id="support-heading"><span data-en>Support &amp; Frequently Asked Questions</span><span data-ar>الدعم والأسئلة الشائعة</span></h2>
+    <p class="sub"><span data-en>Common answers about installing, pairing, and troubleshooting Athkar Walker — Computer Hands.</span><span data-ar>إجابات سريعة حول التثبيت والاقتران وحل المشكلات لإضافة أدوات الحاسوب.</span></p>
+    <div class="faq">
+      <details>
+        <summary><span data-en>My phone says it cannot connect to the computer — what should I check?</span><span data-ar>هاتفي لا يتصل بالحاسوب — ما الذي أتحقق منه؟</span></summary>
+        <div class="ans">
+          <p><span data-en>1. Make sure your Android phone and computer are on the exact same Wi-Fi network (not Guest Wi-Fi or cellular data).</span><span data-ar>١. تأكد أن هاتف أندرويد وحاسوبك على نفس شبكة الواي فاي تمامًا (وليست شبكة ضيوف أو بيانات الجوال).</span></p>
+          <p><span data-en>2. Temporarily pause any active VPN on the phone or computer while pairing, as VPNs block local LAN traffic.</span><span data-ar>٢. أوقف أي VPN مؤقتًا على الهاتف أو الحاسوب أثناء الاقتران، لأن الـ VPN يمنع الاتصال المحلي.</span></p>
+          <p><span data-en>3. If your router isolates Wi-Fi clients, click «Other ways to connect» on the pairing page and enter the local address shown in the app.</span><span data-ar>٣. إذا كان الراوتر يعزل الأجهزة، اضغط «طرق أخرى للاتصال» في صفحة الاقتران وأدخل العنوان المحلي الظاهر في التطبيق.</span></p>
+        </div>
+      </details>
+      <details>
+        <summary><span data-en>Why does the extension open its own separate browser window?</span><span data-ar>لماذا تفتح الإضافة نافذة متصفح منفصلة خاصة بها؟</span></summary>
+        <div class="ans">
+          <p><span data-en>By design, Computer Hands never touches your personal tabs, bookmarks, or other windows. Opening one dedicated window keeps your session isolated, visible, and easy to stop at any time.</span><span data-ar>بتصميم مقصود للأمان، لا تلمس أدوات الحاسوب تبويباتك أو نوافذك الأخرى أبدًا؛ النافذة المنفصلة تُبقي الجلسة معزولة وواضحة أمامك ويسهل إيقافها في أي لحظة.</span></p>
+        </div>
+      </details>
+      <details>
+        <summary><span data-en>Does Computer Hands work with iPhone (iOS)?</span><span data-ar>هل تعمل أدوات الحاسوب مع آيفون (iOS)؟</span></summary>
+        <div class="ans">
+          <p><span data-en>Purple Tools works directly inside Athkari Premium on both Android and iOS (in-app browser). The Computer Hands desktop browser extension pairs with the Android app today.</span><span data-ar>تعمل أداة «بنفسج» داخل التطبيق على أندرويد وآيفون معًا. أما إضافة المتصفح للحاسوب فتقترن حاليًا بتطبيق أندرويد.</span></p>
+        </div>
+      </details>
+      <details>
+        <summary><span data-en>How do I unpair my computer or revoke a site?</span><span data-ar>كيف ألغي اقتران حاسوبي أو أسحب إذن موقع؟</span></summary>
+        <div class="ans">
+          <p><span data-en>To revoke a site, tap its pill under «Always allowed» in Athkari Premium — the computer closes it right away. To unpair completely, click the extension toolbar icon and choose Unpair (or forget the computer inside the app).</span><span data-ar>لسحب إذن موقع، اضغط على اسمه في «مسموح دائمًا» داخل التطبيق فيُغلق فورًا على الحاسوب. ولإلغاء الاقتران تمامًا، افتح صفحة الإضافة واختر إلغاء الاقتران.</span></p>
+        </div>
+      </details>
+      <details>
+        <summary><span data-en>How do I contact support or report a bug?</span><span data-ar>كيف أتواصل مع الدعم أو أبلّغ عن مشكلة؟</span></summary>
+        <div class="ans">
+          <p><span data-en>Email us anytime at <a href="mailto:saud@athkarapp.net">saud@athkarapp.net</a> with your browser (Chrome or Edge), extension version, and what website step gave trouble — we respond directly.</span><span data-ar>راسلنا في أي وقت على <a href="mailto:saud@athkarapp.net">saud@athkarapp.net</a> مع ذكر المتصفح (Chrome أو Edge) وإصدار الإضافة والخطوة التي واجهت فيها المشكلة وسنرد عليك مباشرة.</span></p>
+        </div>
+      </details>
+    </div>
+
+    <div class="pills">
+      <a class="pill" href="mailto:saud@athkarapp.net"><span data-en>Email support · saud@athkarapp.net</span><span data-ar>تواصل مع الدعم · saud@athkarapp.net</span></a>
+      <a class="pill" href="../help/"><span data-en>Full App Help Center</span><span data-ar>مركز المساعدة الشامل للتطبيق</span></a>
+      <a class="pill" href="https://core2extrem.github.io/athkar-privacy/" target="_blank" rel="noopener"><span data-en>Privacy policy · Android</span><span data-ar>سياسة الخصوصية · أندرويد</span></a>
+      <a class="pill" href="https://core2extrem.github.io/athkar-privacy/ios/" target="_blank" rel="noopener"><span data-en>Privacy policy · iOS</span><span data-ar>سياسة الخصوصية · آيفون</span></a>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <span data-en>© 2026 Athkari Premium · Independent app, not affiliated with any government portal or third-party site.</span>
+  <span data-ar>© ٢٠٢٦ اذكاري بريميوم · تطبيق مستقل غير تابع لأي جهة حكومية أو موقع خارجي.</span>
+</div></footer>
+
+<script>
+  const html = document.documentElement;
+  function setLang(l) {
+    html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  let start = 'en';
+  try { start = localStorage.getItem('lang') || ((navigator.language || '').startsWith('ar') ? 'ar' : 'en'); } catch (e) {}
+  setLang(start);
+  document.getElementById('lang').addEventListener('click', () => setLang(html.lang === 'ar' ? 'en' : 'ar'));
+</script>
+</body>
+</html>
