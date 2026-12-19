@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سياسة الخصوصية — اذكاري بريميوم / Privacy Policy — Athkari Premium</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg:        #ffffff;
+      --fg:        #0f172a;
+      --muted:     #475569;
+      --accent:    #0d9488;
+      --border:    #e2e8f0;
+      --alt-row:   #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #0f172a;
+        --fg:      #e2e8f0;
+        --muted:   #94a3b8;
+        --accent:  #5eead4;
+        --border:  #1e293b;
+        --alt-row: #111c33;
+      }
+    }
+    * { box-sizing: border-box; }
+    /* Tables keep the page inside a phone's width (from the Android page, 28 Oct 2026): long service names wrap
+       instead of pushing the page sideways. */
+    table { width: 100%; table-layout: fixed; }
+    th, td { overflow-wrap: anywhere; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Noto Sans Arabic", "Tahoma", "Helvetica", "Arial",
+                   system-ui, sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 36px 0 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-inline-start: 22px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: underline; }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .toc {
+      background: var(--alt-row);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin: 20px 0 32px;
+      font-size: 14px;
+    }
+    .toc a { display: inline-block; margin-inline-end: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0 20px;
+      font-size: 14.5px;
+    }
+    th, td {
+      text-align: start;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--alt-row);
+      font-weight: 700;
+    }
+    tr:nth-child(even) td { background: var(--alt-row); }
+    .lang-switch {
+      display: inline-block;
+      background: var(--alt-row);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    section { scroll-margin-top: 20px; }
+    @media (max-width: 540px) {
+      .wrap { padding: 24px 16px 60px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+      table, th, td { font-size: 13.5px; }
+      th, td { padding: 8px 10px; }
+    }
+  </style>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+</head>
+<body>
+
+<!-- ================================================================
+     ARABIC SECTION (default: the page opens here)
+     ================================================================ -->
+<section id="ar" dir="rtl" lang="ar">
+  <div class="wrap">
+    <a class="lang-switch" href="#en">English version ↓</a>
+
+    <h1>سياسة الخصوصية — اذكاري بريميوم</h1>
+    <p class="meta">آخر تحديث: 8 December 2026</p>
+
+    <div class="toc">
+      <strong>المحتويات:</strong>
+      <a href="#ar-summary">الخلاصة</a>
+      <a href="#ar-local">بياناتك على هاتفك</a>
+      <a href="#ar-third-parties">الخدمات الخارجية</a>
+      <a href="#ar-najiz">مساعد ناجز</a>
+      <a href="#ar-drive-backup">النسخ الاحتياطي</a>
+      <a href="#ar-purchases">المشتريات والاشتراكات</a>
+      <a href="#ar-retention">الاحتفاظ بالبيانات</a>
+      <a href="#ar-children">خصوصية الأطفال</a>
+      <a href="#ar-rights">حقوقك</a>
+      <a href="#ar-changes">تحديثات السياسة</a>
+      <a href="#ar-contact">التواصل</a>
+    </div>
+
+    <p>
+      مرحباً بك في تطبيق <strong>اذكاري بريميوم</strong>. تشرح هذه السياسة
+      كيف يتعامل التطبيق مع بياناتك. التطبيق مُصمَّم ليعمل بأقل قدر ممكن
+      من جمع البيانات: لا يوجد لدينا خادم خاص، ولا نطلب اسمك أو بريدك
+      الإلكتروني، ولا يحتوي التطبيق على أي إعلانات أو أدوات تتبع.
+    </p>
+    <p>
+      <strong>هوية التطبيق والمطوّر:</strong> تخص هذه السياسة تطبيق
+      <strong>«اذكاري بريميوم: مواقيت الصلاة»</strong> (معرّف الحزمة:
+      com.saudalwahbi.athkar) المنشور على متجر App Store من Apple باسم المطوّر
+      <strong>SAUD ALWAHBI</strong>. الكيان القانوني للمطوّر:
+      <strong>ALWAHBI, SAUD MOFAREH A</strong> — الخفجي، المملكة العربية
+      السعودية. للتواصل: <a href="mailto:ismartest@outlook.com">ismartest@outlook.com</a>
+      (بريد حساب المطوّر: <a href="mailto:instrumentation.engineering@gmail.com">instrumentation.engineering@gmail.com</a>).
+    </p>
+
+
+    <h2 id="ar-summary">الخلاصة في سطر</h2>
+    <p>
+      تُحفظ جميع إعداداتك ومشاركتك على هاتفك فقط. التطبيق يستدعي عدداً
+      صغيراً من الخدمات العامة لجلب أوقات الصلاة وأقرب المساجد واسم
+      المدينة، وهذه السياسة تذكر كلًّا منها بالتفصيل.
+    </p>
+
+    <h2 id="ar-local">البيانات المحفوظة على هاتفك فقط</h2>
+    <p>
+      تُخزَّن البيانات التالية محلياً على جهازك (داخل ذاكرة التطبيق)،
+      ولا تصلنا أبداً ولا تُرسَل إلى أي خادم نملكه:
+    </p>
+    <ul>
+      <li>اختياراتك للسمة والخط واللغة</li>
+      <li>تقدّم العدّاد والأذكار المحفوظة</li>
+      <li>أوقات الصلاة المحفوظة مؤقتاً</li>
+      <li>قوائم المساجد القريبة المحفوظة مؤقتاً</li>
+      <li>حالة الاشتراك / الشراء (مُدارة عبر RevenueCat)</li>
+    </ul>
+    <p>
+      عند حذف التطبيق أو مسح بيانات التخزين، تُمحى هذه البيانات بالكامل.
+    </p>
+
+    <h2 id="ar-third-parties">الخدمات الخارجية التي يستدعيها التطبيق</h2>
+    <p>
+      لتقديم ميزات مثل أوقات الصلاة وأقرب مسجد، يتواصل التطبيق مع الخدمات
+      التالية. عندما يُرسل الإحداثيات (خط الطول وخط العرض)، فإن ذلك يحدث
+      بناءً على الميزة التي تستخدمها، وليس تتبعاً مستمراً لموقعك
+      (مع استثناءٍ واحدٍ اختياري — إشعارات الصلاة عالية الدقة، مفصَّل تحت الجدول):
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>الخدمة</th>
+          <th>ما يُرسَل</th>
+          <th>الغرض</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AlAdhan</strong><br>api.aladhan.com</td>
+          <td>الإحداثيات + طريقة الحساب المختارة</td>
+          <td>جلب أوقات الصلاة لموقعك</td>
+        </tr>
+        <tr>
+          <td><strong>BigDataCloud</strong><br>api.bigdatacloud.net</td>
+          <td>الإحداثيات</td>
+          <td>تحويل الإحداثيات إلى اسم مدينة/دولة لعرضها في زر الموقع</td>
+        </tr>
+        <tr>
+          <td><strong>TomTom Search</strong><br>api.tomtom.com</td>
+          <td>الإحداثيات + نطاق البحث</td>
+          <td>المصدر الأساسي للبحث عن المساجد القريبة (يوفر أسماء مساجد
+              دقيقة بالعربية والإنجليزية)، ومصدر لاسم الحي والمدينة في زر الموقع</td>
+        </tr>
+        <tr>
+          <td><strong>OpenStreetMap Overpass</strong><br>overpass-api.de</td>
+          <td>الإحداثيات + نطاق البحث</td>
+          <td>مصدر ثانوي للبحث عن المساجد عند عدم توفر نتائج من TomTom</td>
+        </tr>
+        <tr>
+          <td><strong>OpenStreetMap Nominatim</strong><br>nominatim.openstreetmap.org</td>
+          <td>الإحداثيات</td>
+          <td>الحصول على اسم الشارع أو الحي كدليل تقريبي للمساجد التي لا
+              يحمل سجلها على OpenStreetMap اسماً، ومصدر لاسم الحي والمدينة في زر الموقع</td>
+        </tr>
+        <tr>
+          <td><strong>Masjid Near Me</strong><br>api.masjidnear.me</td>
+          <td>الإحداثيات + نطاق البحث</td>
+          <td>مصدر احتياطي ثالث للبحث عن المساجد عند عدم توفر نتائج من
+              TomTom ومن OpenStreetMap</td>
+        </tr>
+        <tr>
+          <td><strong>Apple Maps</strong><br>maps.apple.com</td>
+          <td>إحداثيات الوجهة، أو اسم المكان حين لا تُعرف إحداثياته</td>
+          <td>فتح مسار القيادة في تطبيق Apple Maps حين تطلب الاتجاهات إلى مسجد أو مكان</td>
+        </tr>
+        <tr>
+          <td><strong>Google Maps</strong><br>google.com/maps</td>
+          <td>إحداثيات المكان واسمه حين تضغط بطاقة مكان يعرضها المساعد، أو كلمة «مسجد» وحدها حين تكون كل المساجد القريبة التي وُجدت من Google</td>
+          <td>فتح الاتجاهات أو البحث في الخريطة على Google Maps</td>
+        </tr>
+        <tr>
+          <td><strong>Google (الأماكن / المسارات)</strong><br>places.googleapis.com · routes.googleapis.com</td>
+          <td>الإحداثيات + نص البحث أو نطاق البحث عن المساجد (ومسارك عند طلب أماكن «في طريقي»)</td>
+          <td>بحث المساعد الذكي عن الأماكن القريبة وعلى الطريق، ومصدر إضافي لأقرب المساجد حين تقلّ نتائج المصادر الأخرى</td>
+        </tr>
+        <tr>
+          <td><strong>مزوّد المساعد الذكي الذي تختاره</strong><br>DeepSeek · Anthropic (Claude) · OpenAI · xAI (Grok) · Google (Gemini) · OpenRouter</td>
+          <td>اسم مدينتك + إحداثياتك التقريبية (٤ منازل عشرية ≈ ١١ م) ضمن سياق المحادثة، مع رسالتك، وأي صور أو مستندات ترفقها ليقرأها المساعد</td>
+          <td>تُرفق مع كل رسالة ترسلها للمساعد ما دام التطبيق يحمل تحديدًا للموقع — إلى المزوّد الواحد الذي يجيبك (وبمفتاحك أنت عند BYOK)</td>
+        </tr>
+        <tr>
+          <td><strong>«غرفة التخصيص» - فقط إذا فعّلتَ التخصيص</strong><br>مزوّد المساعد الذكي الذي اخترته</td>
+          <td>ما حفظه المستشار عنك في الغرفة كما هو: ما أخبرته به (مثل اسمك وعملك وعائلتك وصحتك)، وإن اخترتَ المستوى الأعمق فاستنتاجاته أيضًا</td>
+          <td>يُرسَل مع كل رسالة، وعند بدء الجلسة الصوتية، إلى المزوّد الذي يجيبك لتناسبك إجاباته. التخصيص مطفأ افتراضياً ولا يعمل في المحادثة المؤقتة، ويمكنك رؤية ما في الغرفة وتعديله ومسحه في أي وقت</td>
+        </tr>
+        <tr>
+          <td><strong>الوضع الصوتي (المحادثة الصوتية الحية)</strong><br>OpenAI · xAI (Grok) · Google (Gemini Live)</td>
+          <td>صوتك من الميكروفون أثناء جلسة صوتية تبدأها أنت، مع سياق المحادثة</td>
+          <td>محادثة صوتية مع المساعد، إلى المزوّد الذي تختاره عند بدء الجلسة، وبمفتاحك أنت. لا يعمل الميكروفون إلا أثناء الجلسة وبعد إذنك</td>
+        </tr>
+        <tr>
+          <td><strong>القراءة بصوت عالٍ ▶️</strong><br>Google (Gemini)</td>
+          <td>نص الرسالة التي تطلب قراءتها</td>
+          <td>توليد الصوت المقروء، بمفتاحك أنت</td>
+        </tr>
+        <tr>
+          <td><strong>البحث في الإنترنت وقراءة الصفحات</strong><br>Exa · Tavily · Parallel · Firecrawl · Jina Reader · خطوط البحث المدمجة في التطبيق</td>
+          <td>عبارات البحث التي يكتبها المساعد من محادثتك، أو عنوان الصفحة التي يقرؤها</td>
+          <td>إجابات مبنية على مصادر حديثة من الإنترنت</td>
+        </tr>
+        <tr>
+          <td><strong>رفع الملفات - فقط عندما تطلبه</strong><br>litterbox.catbox.moe · catbox.moe · temp.sh · tmpfiles.org · tmpfile.link · x0.at</td>
+          <td>الملف الذي تطلب رفعه</td>
+          <td>إعطاؤك رابطًا للملف. <strong>الرابط عام</strong>: يراه كل من يملكه. ومدة بقائه بحسب الموقع: litterbox ساعة أو ٧٢ ساعة، وtmpfiles.org ساعة أو ٤٨ ساعة، وtemp.sh ثلاثة أيام، وtmpfile.link سبعة أيام، وx0.at من ٣ إلى ١٠٠ يوم (الملف الأصغر يبقى أطول)، وcatbox دائم. وقبل أي رفع يذكر لك التطبيق اسم الملف والموقع ويذكّرك بأن الرابط عام، ولا يُرسَل شيء إلا بموافقتك</td>
+        </tr>
+        <tr>
+          <td><strong>الطقس</strong><br>api.met.no</td>
+          <td>الإحداثيات (٤ منازل عشرية)</td>
+          <td>عرض حالة الطقس</td>
+        </tr>
+        <tr>
+          <td><strong>خرائط OpenStreetMap</strong><br>tile.openstreetmap.org</td>
+          <td>مربعات الخريطة للمنطقة التي تعرضها</td>
+          <td>رسم خريطة المساجد</td>
+        </tr>
+        <tr>
+          <td><strong>شعارات الجهات في المستندات</strong><br>icons.duckduckgo.com · www.google.com/s2/favicons</td>
+          <td>نطاق موقع الجهة (مثل example.com) فقط</td>
+          <td>جلب شعار الجهة عندما يضعه المستند الذي تطلبه (ومن Google إن لم يجده DuckDuckGo)</td>
+        </tr>
+        <tr>
+          <td><strong>فتح ملف من Google Drive</strong><br>www.googleapis.com</td>
+          <td>طلب الملف الذي اخترته أنت فقط</td>
+          <td>فتح الملف أو إرفاقه داخل التطبيق (انظر قسم النسخ الاحتياطي السحابي عن الصلاحية)</td>
+        </tr>
+        <tr>
+          <td><strong>الحفظ في سحابتك - فقط عندما تطلبه</strong><br>iCloud Drive · Google Drive (www.googleapis.com)</td>
+          <td>الملف الذي تطلب حفظه فقط</td>
+          <td>حفظ نسخة منه في مجلد «Athkar» في iCloud Drive الخاص بك، أو في مجلد «Athkar» في Google Drive الخاص بك بنطاق <code>drive.file</code> (يطلب Google موافقتك مرة واحدة)، أو وضعه في ملف على Drive تختاره أنت بنفسك من منتقي Google. ولا يرى التطبيق أي ملف آخر لك في Drive</td>
+        </tr>
+        <tr>
+          <td><strong>أسعار صرف العملات العامة</strong><br>open.er-api.com</td>
+          <td>لا تُرسَل أي بيانات شخصية — أسعار الصرف العامة فقط</td>
+          <td>عرض التقديرات المالية في التطبيق بعملتك المختارة</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      كلّ خدمة من هذه الخدمات تخضع لسياسة الخصوصية الخاصة بها:
+    </p>
+    <ul>
+      <li>AlAdhan: <a href="https://aladhan.com/privacy">aladhan.com/privacy</a></li>
+      <li>BigDataCloud: <a href="https://www.bigdatacloud.com/privacy-and-cookie-policy">bigdatacloud.com/privacy-and-cookie-policy</a></li>
+      <li>TomTom: <a href="https://www.tomtom.com/privacy/">tomtom.com/privacy</a></li>
+      <li>OpenStreetMap Foundation (Overpass + Nominatim): <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">osmfoundation.org Privacy Policy</a></li>
+      <li>Masjid Near Me: <a href="https://masjidnear.me/">masjidnear.me</a></li>
+      <li>Apple Maps: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li>
+      <li>Google Maps: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>Google Places / Routes: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>AI providers: <a href="https://www.deepseek.com/privacy">DeepSeek</a> · <a href="https://www.anthropic.com/privacy">Anthropic</a> · <a href="https://openai.com/privacy">OpenAI</a> · <a href="https://x.ai/legal/privacy-policy">xAI</a> · <a href="https://policies.google.com/privacy">Google (Gemini)</a> · <a href="https://openrouter.ai/privacy">OpenRouter</a></li>
+      <li>Web search &amp; reading: <a href="https://exa.ai/">Exa</a> · <a href="https://tavily.com/">Tavily</a> · <a href="https://parallel.ai/">Parallel</a> · <a href="https://www.firecrawl.dev/">Firecrawl</a> · <a href="https://jina.ai/">Jina</a></li>
+      <li>File links: <a href="https://catbox.moe/">catbox.moe / litterbox</a> · <a href="https://temp.sh/">temp.sh</a> · <a href="https://tmpfiles.org/">tmpfiles.org</a> · <a href="https://tmpfile.link/">tmpfile.link</a> · <a href="https://x0.at/">x0.at</a></li>
+      <li>Weather: <a href="https://api.met.no/doc/TermsOfService">MET Norway</a> · Logos: <a href="https://duckduckgo.com/privacy">DuckDuckGo</a> · <a href="https://policies.google.com/privacy">Google</a> · Map tiles: <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation</a></li>
+      <li>Your own cloud: <a href="https://www.apple.com/legal/privacy/">iCloud (Apple)</a> · <a href="https://policies.google.com/privacy">Google Drive</a></li>
+    </ul>
+
+    <p>
+      <strong>OpenRouter:</strong> عند استخدامك OpenRouter تنتقل رسالتك من هاتفك إلى شركة OpenRouter الأمريكية عبر حسابك الخاص في OpenRouter، وخوادمها في الولايات المتحدة، ثم تمرّرها إلى الشركة صاحبة النموذج الذي يجيبك، وقد تعالجها تلك الشركة في دولة أخرى (بلد كل شركة مذكور في <a href="https://openrouter.ai/providers">openrouter.ai/providers</a>). وبمعزل عن ذلك، حين تسجّل في موقع OpenRouter أو تشتري منه رصيدًا، قد يشارك الموقع مع منصات إعلانية (Google وMeta وLinkedIn وReddit) نسخةً مموّهة لا تُقرأ (hashed) من بريدك الإلكتروني، وخبرَ الشراء وقيمتَه؛ ويمكنك إيقاف ذلك من «Your Privacy Choices» أسفل صفحات openrouter.ai أو من إعدادات حسابك فيه.
+    </p>
+
+    <h2 id="ar-background">الموقع في الخلفية - فقط إذا فعّلتَ الدقة العالية</h2>
+    <p>
+      إذا (وفقط إذا) فعّلتَ <strong>إشعارات الصلاة عالية الدقة</strong> من
+      الإعدادات وسمحتَ للتطبيق بالوصول إلى الموقع «دائمًا»، فقد يستخدم التطبيق
+      موقعك في الخلفية، <strong>حتى مع إغلاق التطبيق أو عدم استخدامه</strong>،
+      لغرضٍ وحيد هو بقاء الأذان دقيقًا أثناء تنقلك. وعلى iPhone لا يحدث ذلك إلا
+      حين يوقظ نظام iOS التطبيق بنفسه: من حين لآخر لتجديد إشعارات الصلاة، وحين
+      تنتقل مسافة كبيرة إن فعّلتَ «تذكير دعاء السفر» أيضًا. وفي الخلفية تُرسل
+      إحداثياتك <strong>إلى AlAdhan فقط</strong> لجلب المواقيت. إيقاف الخيار
+      يوقف كل ذلك فورًا، ويمكنك تغيير إذن الموقع في أي وقت من: الإعدادات ←
+      الخصوصية والأمان ← خدمات الموقع ← أذكاري. أما بوصلة القبلة واكتشاف
+      السفر فيُحسبان على جهازك بالكامل ولا يغادرانه.
+    </p>
+    <p>
+      وإن سحبتَ إذن الموقع من إعدادات جهازك، فسيظهر الإفصاح البارز داخل
+      التطبيق مجددًا قبل أي طلب موقعٍ جديد، في كل مرة.
+    </p>
+
+    <h2 id="ar-najiz">مساعد ناجز («بنفسج») - ليس جهة حكومية</h2>
+    <p>
+      <strong>تطبيق اذكاري بريميوم تطبيق مستقل، وليس تابعًا لوزارة العدل ولا لمنصة ناجز ولا لنفاذ ولا لأي جهة حكومية،
+      ولا يمثّلها ولا يعمل نيابةً عنها، ولم تعتمده أيٌّ منها.</strong> خدمات ناجز ومعلوماتها مصدرها البوابة الرسمية
+      <a href="https://najiz.sa">najiz.sa</a>.
+    </p>
+    <p>
+      ميزة اختيارية: يفتح التطبيق بوابة ناجز الرسمية داخل متصفح في التطبيق، وتسجّل الدخول عبر نفاذ بنفسك، ثم يساعدك المساعد
+      على التنقل فيها خطوة خطوة. أثناء ذلك:
+    </p>
+    <ul>
+      <li>تُرسَل صور صفحات البوابة، وقد تحتوي تفاصيل قضيتك، ونصّ الصفحة (أسماء أزرارها وخاناتها وعناوينها ورسائلها) إلى مزوّد الذكاء الاصطناعي الذي اخترته وبمفتاحك أنت، ليقرر الخطوة التالية.
+        ومع DeepSeek لا تُرسَل الصورة إلا بعد أن يسوّد فيها التطبيق على هاتفك كل رقم من خمس خانات أو أكثر (أرقام الهوية والجوال والحسابات)، وكل مستند معروض داخل الصفحة، ومعاينة أي ملف، والكاميرا الحية، وكل صورة كبيرة داخل إطار من موقع آخر، وكل صورة كبيرة يقول وصفها الخاص في شيفرة الصفحة (نصها البديل أو تسميتها أو تلميحها أو تعليقها أو اسمها) إنها وثيقة هوية (كالهوية الوطنية أو الإقامة أو جواز السفر) أو بطاقة بنكية أو حساب بنكي. ولا يُقرأ الكلام الموضوع بجوار الصورة فقط، كعنوان فوقها: فصورة الهوية التي لا تصفها الصفحة بذلك تُرسَل كما هي، وكذلك كل صورة صغيرة. ولا تُرسَل قيم خانات الهوية إلى DeepSeek. أما ما يحفظه DeepSeek مما يصله، ومدة حفظه ومكانه، فلا تذكره شروط واجهته البرمجية (الخدمة التي يفتحها مفتاحك)، وتحكم تلك الشروطَ قوانينُ جمهورية الصين الشعبية.</li>
+      <li>أثناء تسجيل الدخول (نفاذ) لا يرى أي ذكاء اصطناعي شيئًا وتنتظر الجلسة، وتسجّل الدخول في صفحة البوابة بنفسك على هاتفك.</li>
+      <li>لا يُرسَل أي طلب نهائي إلى المحكمة إلا بعد تأكيدك الصريح.</li>
+      <li>سجل الجلسة (الخطوات والقرارات والإيصالات) يبقى على هاتفك، ولا يغادره إلا مع نسختك الاحتياطية السحابية إن فعّلتها.</li>
+      <li>إذا كتبت بطاقتك البنكية في صفحة أثناء القيادة على هاتفك، تُطلى خانات رقمها ورمز الأمان (CVV) وتاريخ انتهائها بالأسود في كل صورة قبل أن تغادر هاتفك، لأي مزوّد كان؛ ويعرف المساعد فقط أن الخانة معبّأة.</li>
+      <li>على المواقع غير الحكومية، وعند الحاجة لإتمام مهمة بدأتَها، قد يستعين المساعد بمعلومات عامة غير حساسة من محادثتك السابقة على جهازك أو يبحث عن معلومات عامة على الويب؛ ولا تُشارَك أبدًا بيانات الهوية أو الدفع أو كلمات المرور أو الرموز.</li>
+      <li>قد يطلب موقع يفتحه المساعد معرفة مكانك (مثل زر «حدد موقعي» في الخرائط). لا يُعطى مكانك إلا بإجابتك أنت: يسألك نظام iOS نفسه باسم الموقع. وإن سمحت تذهب إحداثياتك إلى ذلك الموقع وحده، ولا يجيب المساعد عن هذا السؤال نيابة عنك.</li>
+      <li>لا نملك أي خادم يرى هذه الصور أو النصوص.</li>
+    </ul>
+    <p>
+      ويمكن للمساعد بالطريقة نفسها أن يقود أي موقع آخر تطلبه؛ وكل موقع جديد يُسأل عنه أولًا، وتُرسَل صور صفحاته ونصها إلى
+      المزوّد الذي اخترته كما سبق، وتسجيل الدخول فيه بيدك أنت.
+    </p>
+
+    <p>
+      <strong>خدمات اختيارية إضافية:</strong> إن ربطت حسابك في X (تويتر) بمفاتيحك أنت فيتصل التطبيق مباشرةً بواجهة X API للنشر أو الرد بموافقتك؛ وإن أرسلت رسالة «ملاحظات» داخل التطبيق فتُرسَل رسالتك فقط إلى بريد الدعم عبر خدمة إرسال البريد.
+    </p>
+
+    <h2 id="ar-drive-backup">النسخ الاحتياطي إلى iCloud أو Google Drive</h2>
+    <p>
+      يقدّم التطبيق ميزة نسخ احتياطي <strong>اختيارية بالكامل</strong>. وعلى
+      iPhone تختار مكانها بمفتاح واحد: iCloud (الافتراضي) أو Google Drive.
+      عند تفعيلها:
+    </p>
+    <ul>
+      <li>
+        <strong>ماذا يُنسَخ؟</strong> مكتبة مستنداتك المُنشأة داخل التطبيق
+        (التقارير والسير الذاتية وفهارسها)، وبموافقات منفصلة اختيارية
+        (مطفأة افتراضياً): سجل محادثات «المستشار»، ومفاتيح API التي أدخلتها،
+        و«غرفة التخصيص» (ما يحفظه المستشار عنك على جهازك)، والفيديوهات المولّدة
+        في محادثاتك (مع سجل المحادثات فقط)، و«رسائل متصفح بنفسج» (سطورك للمساعد
+        أثناء قيادته لموقع وردوده، وقد تحمل تفاصيل قضيتك؛ وبدون هذا الخيار تُستبعَد
+        من النسخة كلها، حتى من سجل الجلسة). وما في «غرفة التخصيص» يُرسَل أيضًا
+        إلى مزوّد الذكاء الاصطناعي الذي اخترته مع كل رسالة، كتابةً أو صوتًا، ما
+        دام التخصيص مفعّلًا (وهو مطفأ افتراضياً)؛ انظر جدول الخدمات أعلاه.
+      </li>
+      <li>
+        <strong>أين تُخزَّن؟</strong> مع iCloud: ملفٌ واحد (shelby_backup.zip)
+        في مجلد «Athkar» داخل iCloud Drive <em>الخاص بك أنت</em> وبحساب Apple ID
+        نفسه، دون أي تسجيل دخول، وتراه في تطبيق «الملفات». ومع Google Drive: في
+        مجلد بيانات التطبيقات المخفي (appDataFolder) داخل حساب Google Drive
+        <em>الخاص بك أنت</em>، ولا يعمل إلا إذا سجّلت الدخول بحساب Google بنفسك
+        من داخل التطبيق، ولا يستطيع أي تطبيق آخر قراءته. للنسخ الاحتياطي إلى
+        Drive يطلب التطبيق صلاحية واحدة فقط هي نطاق <code>drive.appdata</code>
+        (ملفات التطبيق الخاصة فقط، فلا يرى التطبيق ملفاتك الأخرى في Drive). وإذا
+        اخترتَ فتح ملف من Drive داخل التطبيق، يطلب التطبيق نطاق
+        <code>drive.file</code> الذي لا يتيح له إلا الملفات التي تختارها أنت
+        بنفسك. ونحن لا نملك خادماً ولا نرى نسختك الاحتياطية إطلاقاً.
+      </li>
+      <li>
+        <strong>متى يعمل تلقائياً؟</strong> بحسب التكرار الذي تختاره،
+        والافتراضي «إيقاف». النسخ التلقائي يعمل فقط عند فتحك للتطبيق؛
+        لا يعمل أي شيء في الخلفية دون علمك.
+      </li>
+      <li>
+        <strong>ما الذي لا يُنسَخ أبداً؟</strong> حالة الاشتراك المميز
+        وعدّاد المواظبة لا يركبان أي نسخة احتياطية سحابية إطلاقاً.
+      </li>
+      <li>
+        <strong>التراجع والحذف:</strong> مع iCloud احذف الملف
+        shelby_backup.zip من تطبيق «الملفات» (iCloud Drive ← Athkar). ومع
+        Google Drive يمكنك تسجيل الخروج من داخل التطبيق في أي وقت، أو سحب
+        صلاحية التطبيق من
+        <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>،
+        أو حذف بيانات التطبيق المخفية من إعدادات Google Drive
+        (الإعدادات ← إدارة التطبيقات). النسخة الاحتياطية ملفٌ واحد متجدد
+        يُستبدل مع كل نسخ جديد.
+      </li>
+    </ul>
+    <ul>
+      <li>iCloud: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a> · Google Drive: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+    </ul>
+
+    <h2 id="ar-purchases">المشتريات والاشتراكات</h2>
+    <p>
+      تُدار جميع عمليات الشراء والاشتراك عبر <strong>مشتريات App Store
+      داخل التطبيق (Apple)</strong>، ويستخدم التطبيق <strong>RevenueCat</strong>
+      للتحقق من حالة الاشتراك وإدارة الميزات المدفوعة. عند الشراء،
+      تُشارَك حالة الاشتراك ومُعرّفك المجهول من متجر App Store مع
+      هاتين الخدمتين فقط — لا يصلنا رقم بطاقتك الائتمانية ولا أي معلومات
+      دفع أخرى.
+    </p>
+    <ul>
+      <li>Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li>
+      <li>RevenueCat: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></li>
+    </ul>
+
+
+    <h2 id="ar-retention">الاحتفاظ بالبيانات وحذفها</h2>
+    <p>
+      لا نملك أي خادم، <strong>ولا نحتفظ بأي بيانات مستخدم لدينا إطلاقاً</strong>.
+      بياناتك المحلية (الإعدادات، العدّاد، الذاكرة المؤقتة للمواقيت والمساجد)
+      تبقى على جهازك حتى تمسح بيانات التطبيق أو تحذفه — فتُحذف كلها فوراً.
+      الإحداثيات المرسلة للخدمات المذكورة أعلاه تُستخدم للإجابة على الطلب نفسه
+      فقط ولا نحتفظ بها؛ وتخضع كل خدمة لسياسة الاحتفاظ الخاصة بها. النسخة
+      الاحتياطية الاختيارية إلى iCloud أو Google Drive، يدويةً كانت أو تلقائية
+      (انظر قسم النسخ الاحتياطي السحابي أعلاه)، تُخزَّن في حسابك أنت وتبقى حتى تحذفها بنفسك.
+      <strong>إجراء الأمان:</strong> كل طلب يحمل إحداثياتك يُرسَل مشفّراً عبر HTTPS (تشفير أثناء النقل) إلى الخدمات المذكورة أعلاه، ولا يمرّ عبر أي خادم وسيط لنا ولا يُخزَّن لدينا.
+    </p>
+
+    <h2 id="ar-children">خصوصية الأطفال</h2>
+    <p>
+      التطبيق مُصنَّف لجميع الأعمار ولا يجمع عمداً أي بيانات شخصية من
+      الأطفال دون سن 13 عاماً. لا يحتوي التطبيق على أي إعلانات.
+    </p>
+
+    <h2 id="ar-rights">حقوقك والتحكم ببياناتك — حذف بياناتك</h2>
+    <p>
+      لأن جميع إعداداتك تُحفظ على هاتفك فقط، فأنت تتحكم بها كاملاً:
+    </p>
+    <ul>
+      <li>لمسح بيانات التطبيق: احذف التطبيق من الشاشة الرئيسية —
+          يزيل نظام iOS جميع بياناته المحلية معه.</li>
+      <li>لإيقاف مشاركة الموقع نهائياً: الإعدادات → الخصوصية والأمان →
+          خدمات الموقع → أذكاري.</li>
+      <li>لإدارة اشتراكك أو إلغائه: الإعدادات → اسمك → الاشتراكات.</li>
+    </ul>
+
+    <h2 id="ar-changes">تحديثات هذه السياسة</h2>
+    <p>
+      قد نُحدِّث هذه السياسة من حين لآخر عند إضافة ميزات جديدة أو تغيير
+      الخدمات التي يستدعيها التطبيق. سيظهر التحديث على هذه الصفحة، مع
+      تاريخ آخر تعديل في أعلى الصفحة.
+    </p>
+
+    <h2 id="ar-contact">التواصل معنا</h2>
+    <p>
+      للأسئلة أو الملاحظات أو طلبات الخصوصية، تواصل مع:
+      <br>
+      <strong>Saud AlWahbi</strong>
+      <br>
+      <a href="mailto:ismartest@outlook.com">ismartest@outlook.com</a>
+    </p>
+  </div>
+</section>
+
+<!-- ================================================================
+     ENGLISH SECTION
+     ================================================================ -->
+<section id="en" dir="ltr" lang="en">
+  <div class="wrap">
+    <a class="lang-switch" href="#ar">النسخة العربية ↑</a>
+
+    <h1>Privacy Policy — Athkari Premium</h1>
+    <p class="meta">Last updated: 8 December 2026</p>
+
+    <div class="toc">
+      <strong>Contents:</strong>
+      <a href="#en-summary">Summary</a>
+      <a href="#en-local">Data on your phone</a>
+      <a href="#en-third-parties">Third-party services</a>
+      <a href="#en-najiz">The Najiz assistant</a>
+      <a href="#en-drive-backup">Backup</a>
+      <a href="#en-purchases">Purchases & subscriptions</a>
+      <a href="#en-retention">Data retention</a>
+      <a href="#en-children">Children's privacy</a>
+      <a href="#en-rights">Your rights</a>
+      <a href="#en-changes">Policy updates</a>
+      <a href="#en-contact">Contact</a>
+    </div>
+
+    <p>
+      Welcome to <strong>Athkari Premium</strong>. This policy explains how
+      the app handles your data. The app is built to collect as little
+      data as possible: we operate no server of our own, we never ask
+      for your name or email, and the app contains no advertising or
+      analytics trackers.
+    </p>
+    <p>
+      <strong>App &amp; developer identity:</strong> this policy covers
+      <strong>"Athkari Premium: Prayer Times"</strong> (package id:
+      com.saudalwahbi.athkar), published on the Apple App Store under the developer
+      name <strong>SAUD ALWAHBI</strong>. Developer legal entity:
+      <strong>ALWAHBI, SAUD MOFAREH A</strong> — Khafji, Saudi Arabia.
+      Contact: <a href="mailto:ismartest@outlook.com">ismartest@outlook.com</a>
+      (developer account email: <a href="mailto:instrumentation.engineering@gmail.com">instrumentation.engineering@gmail.com</a>).
+    </p>
+
+
+    <h2 id="en-summary">One-line summary</h2>
+    <p>
+      All your settings and progress are kept only on your phone. The
+      app calls a small set of public services to fetch prayer times,
+      nearby mosques, and your city name — every one of them is listed
+      below.
+    </p>
+
+    <h2 id="en-local">Data kept only on your phone</h2>
+    <p>
+      The following is stored locally on your device (inside the app's
+      private storage) and never reaches us or any server we own:
+    </p>
+    <ul>
+      <li>Your theme, font and language choices</li>
+      <li>Counter progress and the athkar you've completed</li>
+      <li>Cached prayer times</li>
+      <li>Cached nearby-mosque lists</li>
+      <li>Subscription / purchase status (managed via RevenueCat)</li>
+    </ul>
+    <p>
+      Uninstalling the app or clearing its storage removes all of this
+      data.
+    </p>
+
+    <h2 id="en-third-parties">Third-party services the app calls</h2>
+    <p>
+      To provide features like prayer times and Nearest Mosque, the app
+      contacts the services below. Whenever it sends your coordinates,
+      it does so in direct response to the feature you're using — there
+      is no continuous location tracking:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Service</th>
+          <th>What is sent</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>AlAdhan</strong><br>api.aladhan.com</td>
+          <td>Coordinates + chosen calculation method</td>
+          <td>Fetch prayer times for your location</td>
+        </tr>
+        <tr>
+          <td><strong>BigDataCloud</strong><br>api.bigdatacloud.net</td>
+          <td>Coordinates</td>
+          <td>Translate coordinates into a city / country name for the
+              location pill</td>
+        </tr>
+        <tr>
+          <td><strong>TomTom Search</strong><br>api.tomtom.com</td>
+          <td>Coordinates + search radius</td>
+          <td>Primary source for nearby-mosque search (provides accurate
+              mosque names in Arabic and English), and a source of the district
+              and city name for the location pill</td>
+        </tr>
+        <tr>
+          <td><strong>OpenStreetMap Overpass</strong><br>overpass-api.de</td>
+          <td>Coordinates + search radius</td>
+          <td>Secondary mosque source — used only when TomTom returns no
+              results or is unreachable</td>
+        </tr>
+        <tr>
+          <td><strong>OpenStreetMap Nominatim</strong><br>nominatim.openstreetmap.org</td>
+          <td>Coordinates</td>
+          <td>Get a nearest-road / district name as a hint for mosques
+              that have no name on OpenStreetMap, and a source of the district
+              and city name for the location pill</td>
+        </tr>
+        <tr>
+          <td><strong>Masjid Near Me</strong><br>api.masjidnear.me</td>
+          <td>Coordinates + search radius</td>
+          <td>Third-tier fallback mosque source — used only when both
+              TomTom and OpenStreetMap return no results</td>
+        </tr>
+        <tr>
+          <td><strong>Apple Maps</strong><br>maps.apple.com</td>
+          <td>The destination's coordinates, or a place's name when its coordinates are not known</td>
+          <td>Opening driving directions in the Apple Maps app when you ask for directions to a mosque or a place</td>
+        </tr>
+        <tr>
+          <td><strong>Google Maps</strong><br>google.com/maps</td>
+          <td>A place's coordinates and name when you tap a place card the assistant shows you, or only the word "mosque" when every nearby mosque found came from Google</td>
+          <td>Opening directions or a map search in Google Maps</td>
+        </tr>
+        <tr>
+          <td><strong>Google (Places / Routes)</strong><br>places.googleapis.com · routes.googleapis.com</td>
+          <td>Coordinates + your search text or the mosque-search radius (and your route when you ask for places "on my way")</td>
+          <td>The AI assistant's nearby-places and along-route search, and an extra source for nearby mosques when the other sources return few</td>
+        </tr>
+        <tr>
+          <td><strong>Your chosen AI assistant provider</strong><br>DeepSeek · Anthropic (Claude) · OpenAI · xAI (Grok) · Google (Gemini) · OpenRouter</td>
+          <td>Your city name + approximate coordinates (4-decimal, ≈11&nbsp;m) as conversation context, with your message, and any photos or documents you attach for the assistant to read</td>
+          <td>Attached to every message you send the assistant while the app holds a location fix — to the one provider answering you (under your own key with BYOK)</td>
+        </tr>
+        <tr>
+          <td><strong>Your Personalisation Room - only if you turn Personalisation on</strong><br>The AI provider you chose</td>
+          <td>What the Consultant has saved about you in the Room, word for word: the things you told it (such as your name, work, family or health) and, if you chose the deeper setting, its own inferences</td>
+          <td>Sent with every message, and at the start of a voice session, to the provider answering you, so its answers fit you. Personalisation is off by default and never runs in a temporary chat; you can see, edit or wipe the Room at any time</td>
+        </tr>
+        <tr>
+          <td><strong>Voice mode (live voice conversation)</strong><br>OpenAI · xAI (Grok) · Google (Gemini Live)</td>
+          <td>Your microphone audio during a voice session you start, with the conversation's context</td>
+          <td>Talking with the assistant, to the provider you pick when the session starts, under your own key. The microphone runs only during the session and only with your permission</td>
+        </tr>
+        <tr>
+          <td><strong>Read aloud ▶️</strong><br>Google (Gemini)</td>
+          <td>The text of the message you ask to hear</td>
+          <td>Producing the spoken audio, under your own key</td>
+        </tr>
+        <tr>
+          <td><strong>Web search &amp; page reading</strong><br>Exa · Tavily · Parallel · Firecrawl · Jina Reader · the app's built-in search lines</td>
+          <td>The search phrases the assistant writes from your conversation, or the address of a page it reads</td>
+          <td>Answers grounded in fresh sources from the web</td>
+        </tr>
+        <tr>
+          <td><strong>File upload - only when you ask</strong><br>litterbox.catbox.moe · catbox.moe · temp.sh · tmpfiles.org · tmpfile.link · x0.at</td>
+          <td>The file you ask to upload</td>
+          <td>Giving you a link to the file. <strong>The link is public</strong>: anyone who has it can open it. How long it stays depends on the site: litterbox 1 hour or 72 hours, tmpfiles.org 1 hour or 48 hours, temp.sh 3 days, tmpfile.link 7 days, x0.at 3 to 100 days (smaller files longer), catbox keeps it. Before any upload the app names the file and the site and reminds you that the link is public, and nothing is sent until you agree</td>
+        </tr>
+        <tr>
+          <td><strong>Weather</strong><br>api.met.no</td>
+          <td>Coordinates (4 decimals)</td>
+          <td>Showing the weather</td>
+        </tr>
+        <tr>
+          <td><strong>OpenStreetMap map tiles</strong><br>tile.openstreetmap.org</td>
+          <td>The map squares for the area you are viewing</td>
+          <td>Drawing the mosque map</td>
+        </tr>
+        <tr>
+          <td><strong>Organisation logos in documents</strong><br>icons.duckduckgo.com · www.google.com/s2/favicons</td>
+          <td>An organisation's web domain (such as example.com) only</td>
+          <td>Fetching that organisation's logo when a document you ask for shows it (from Google when DuckDuckGo has none)</td>
+        </tr>
+        <tr>
+          <td><strong>Opening a file from Google Drive</strong><br>www.googleapis.com</td>
+          <td>The request for the file you picked, only</td>
+          <td>Opening or attaching that file in the app (see the Cloud Backup section for the permission)</td>
+        </tr>
+        <tr>
+          <td><strong>Saving to your own cloud - only when you ask</strong><br>iCloud Drive · Google Drive (www.googleapis.com)</td>
+          <td>Only the file you ask to save</td>
+          <td>Saving a copy in the &ldquo;Athkar&rdquo; folder of your own iCloud Drive, or in an &ldquo;Athkar&rdquo; folder in your own Google Drive under the <code>drive.file</code> scope (Google asks your consent once), or putting it into a Drive file you pick yourself in Google's picker. The app sees none of your other Drive files</td>
+        </tr>
+        <tr>
+          <td><strong>Public currency exchange rates</strong><br>open.er-api.com</td>
+          <td>No personal data &mdash; public exchange rates only</td>
+          <td>Showing estimated AI usage in your chosen currency</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p>
+      Each service is governed by its own privacy policy:
+    </p>
+    <ul>
+      <li>AlAdhan: <a href="https://aladhan.com/privacy">aladhan.com/privacy</a></li>
+      <li>BigDataCloud: <a href="https://www.bigdatacloud.com/privacy-and-cookie-policy">bigdatacloud.com/privacy-and-cookie-policy</a></li>
+      <li>TomTom: <a href="https://www.tomtom.com/privacy/">tomtom.com/privacy</a></li>
+      <li>OpenStreetMap Foundation (Overpass + Nominatim): <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">osmfoundation.org Privacy Policy</a></li>
+      <li>Masjid Near Me: <a href="https://masjidnear.me/">masjidnear.me</a></li>
+      <li>Apple Maps: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li>
+      <li>Google Maps: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>Google Places / Routes: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>AI providers: <a href="https://www.deepseek.com/privacy">DeepSeek</a> · <a href="https://www.anthropic.com/privacy">Anthropic</a> · <a href="https://openai.com/privacy">OpenAI</a> · <a href="https://x.ai/legal/privacy-policy">xAI</a> · <a href="https://policies.google.com/privacy">Google (Gemini)</a> · <a href="https://openrouter.ai/privacy">OpenRouter</a></li>
+      <li>Web search &amp; reading: <a href="https://exa.ai/">Exa</a> · <a href="https://tavily.com/">Tavily</a> · <a href="https://parallel.ai/">Parallel</a> · <a href="https://www.firecrawl.dev/">Firecrawl</a> · <a href="https://jina.ai/">Jina</a></li>
+      <li>File links: <a href="https://catbox.moe/">catbox.moe / litterbox</a> · <a href="https://temp.sh/">temp.sh</a> · <a href="https://tmpfiles.org/">tmpfiles.org</a> · <a href="https://tmpfile.link/">tmpfile.link</a> · <a href="https://x0.at/">x0.at</a></li>
+      <li>Weather: <a href="https://api.met.no/doc/TermsOfService">MET Norway</a> · Logos: <a href="https://duckduckgo.com/privacy">DuckDuckGo</a> · <a href="https://policies.google.com/privacy">Google</a> · Map tiles: <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap Foundation</a></li>
+      <li>Your own cloud: <a href="https://www.apple.com/legal/privacy/">iCloud (Apple)</a> · <a href="https://policies.google.com/privacy">Google Drive</a></li>
+    </ul>
+
+    <p>
+      <strong>OpenRouter:</strong> when you use OpenRouter, your message goes from your phone to OpenRouter, Inc., a US company with its servers in the United States, under your own OpenRouter account. OpenRouter passes it to the company behind the model that answers you, which may process it in another country (each company's country is listed at <a href="https://openrouter.ai/providers">openrouter.ai/providers</a>). Separately, when you sign up or buy credits on OpenRouter's website, it may share a scrambled (hashed) copy of your email, and the purchase and its amount, with advertising platforms (Google, Meta, LinkedIn and Reddit); you can turn this off with "Your Privacy Choices" at the bottom of openrouter.ai or in your OpenRouter account settings.
+    </p>
+
+    <h2 id="en-background">Background location - only if YOU enable High-Fidelity</h2>
+    <p>
+      If (and only if) you switch on <strong>High-Fidelity prayer
+      notifications</strong> in settings and allow the app &ldquo;Always&rdquo;
+      location access, the app may use your location in the background,
+      <strong>even when the app is closed or not in use</strong>, solely so the
+      adhan stays accurate while you move. On iPhone this happens only when iOS
+      itself wakes the app: from time to time to renew your prayer
+      notifications, and, if you also turn on the &ldquo;Travel-dua
+      reminder&rdquo;, when you have moved a significant distance. In the
+      background your coordinates are sent <strong>only to AlAdhan</strong> to
+      fetch prayer times. Turning the toggle off stops all of it immediately,
+      and you can change the app's location access at any time in Settings
+      &rarr; Privacy &amp; Security &rarr; Location Services &rarr; أذكاري. The qibla compass and travel detection are computed entirely on
+      your device and never leave it.
+    </p>
+    <p>
+      If you revoke the location permission from your device settings, the
+      app's in-app prominent disclosure is shown again before any new
+      location request, every time.
+    </p>
+
+    <h2 id="en-najiz">The Najiz assistant (&ldquo;Purple Tools&rdquo;) - not a government entity</h2>
+    <p>
+      <strong>Athkari Premium is an independent app. It is not affiliated with, endorsed by, or acting on behalf of the
+      Saudi Ministry of Justice, Najiz, Nafath, or any government entity.</strong> Najiz services and information come
+      from the official portal <a href="https://najiz.sa">najiz.sa</a>.
+    </p>
+    <p>
+      An optional feature: the app opens the official Najiz portal in an in-app browser, you sign in through Nafath
+      yourself, and the assistant helps you move through it step by step. While it does:
+    </p>
+    <ul>
+      <li>Screenshots of the portal's pages, which may include your case details, and the page's text (the names of its
+        buttons and fields, its headings and messages) are sent to the AI provider you
+        chose, under your own key, so it can decide the next step. With DeepSeek, the picture is sent only after the app, on
+        your phone, has blacked out every number of five digits or more (identity numbers, mobiles, accounts), every document
+        shown inside the page, a preview of a file, a live camera, every large picture inside another site's frame, and every
+        large picture whose own description in the page's code (its alternative text, label, tooltip, caption or name) calls it
+        an identity document (such as a national ID, iqama or passport), a bank card or a bank account. Words that only sit
+        near a picture, such as a heading above it, are not read: a photo of an ID card that the page does not describe that
+        way is sent as it is, and so is every small picture. The values in identity fields are not sent to
+        DeepSeek. What DeepSeek keeps of what it receives, for how long and where, is not stated in the terms of its API (the
+        service your key opens); those terms are governed by the law of the People's Republic of China.</li>
+      <li>During login (Nafath) no AI sees anything and the session waits; you sign in on the portal's page yourself,
+        on your phone.</li>
+      <li>No final submission to the court is sent without your explicit confirmation.</li>
+      <li>The session's record (steps, decisions, receipts) stays on your phone and leaves it only with your own
+        cloud backup, if you turned it on.</li>
+      <li>If you type your bank card into a page while it drives on your phone, its number, security code (CVV) and expiry boxes are painted black in every screenshot before it leaves your phone, for every provider; the assistant only knows the box is filled.</li>
+      <li>On non-government websites, when needed to complete a task you started, the assistant may reference non-sensitive details from your existing conversation on your device or look up general public web information. Sensitive personal credentials, identity numbers, payment details and codes are never shared.</li>
+      <li>A website the assistant opens may ask for your location (for example a map's &ldquo;locate me&rdquo;). Your location is given only by your own answer: iOS asks you itself, naming the site. If you allow, your coordinates go to that website only; the assistant never answers this for you.</li>
+      <li>We run no server that sees these screenshots or texts.</li>
+    </ul>
+    <p>
+      In the same way the assistant can drive any other website you ask for; each new site asks you first, its pages'
+      screenshots and text go to the provider you chose as above, and signing in there stays in your hands.
+    </p>
+
+    <p>
+      <strong>Additional optional services:</strong> If you connect your own X (Twitter) developer keys, the app
+      communicates directly with the X API only when you approve posting or replying. If you submit in-app feedback,
+      only the message you type is relayed to our support inbox.
+    </p>
+
+    <h2 id="en-drive-backup">Backup to iCloud or Google Drive</h2>
+    <p>
+      The app offers an <strong>entirely optional</strong> backup. On iPhone you
+      choose where it lives with one switch: iCloud (the default) or Google
+      Drive. When enabled:
+    </p>
+    <ul>
+      <li>
+        <strong>What is backed up?</strong> Your in-app document library
+        (reports, CVs and their indexes), and, behind separate opt-ins, all
+        OFF by default, your Consultant chat history, the API keys you
+        entered, your Personalisation Room (what the Consultant keeps about
+        you on your device), the videos generated in your chats (only
+        together with the chat history) and your Computer Tools talk lines
+        (your lines to the assistant while it drives a site, and its replies,
+        which may hold case details; without this switch they are left out of
+        the backup, even from the session's record). What is in the Personalisation Room
+        is also sent to the AI provider you chose with every message, typed or
+        spoken, while Personalisation is on (it is off by default); see the
+        services table above.
+      </li>
+      <li>
+        <strong>Where is it stored?</strong> With iCloud: one file
+        (shelby_backup.zip) in the &ldquo;Athkar&rdquo; folder of <em>your
+        own</em> iCloud Drive, under your Apple ID, with no sign-in; you can see
+        it in the Files app. With Google Drive: in the hidden app-data folder
+        (appDataFolder) of <em>your own</em> Google Drive account, which works
+        only if you yourself sign in with your Google account inside the app;
+        no other app can read it. For the Drive backup the app requests one
+        permission only: the <code>drive.appdata</code> scope (the app's own
+        private files only; it cannot see your other Drive files). If you
+        choose to open a file from Drive inside the app, it asks for the
+        <code>drive.file</code> scope, which reaches only the files you pick
+        yourself. We operate no server and never see your backup.
+      </li>
+      <li>
+        <strong>When does it run automatically?</strong> At the frequency you
+        choose; the default is Off. Automatic backup runs only when you
+        open the app; nothing runs in the background without you.
+      </li>
+      <li>
+        <strong>What never rides a cloud backup?</strong> Your premium
+        subscription state and your streak counter, never.
+      </li>
+      <li>
+        <strong>Revoking and deleting:</strong> with iCloud, delete the file
+        shelby_backup.zip in the Files app (iCloud Drive &rarr; Athkar). With
+        Google Drive, sign out inside the app at any time, revoke the app's
+        access at
+        <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>,
+        or delete the hidden app data from Google Drive settings
+        (Settings &rarr; Manage apps). The backup is a single rolling file,
+        replaced on every new backup.
+      </li>
+    </ul>
+    <ul>
+      <li>iCloud: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a> · Google Drive: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+    </ul>
+
+    <h2 id="en-purchases">Purchases & subscriptions</h2>
+    <p>
+      All purchases and subscriptions are processed by <strong>Apple's
+      App Store in-app purchase</strong>, and the app uses <strong>RevenueCat</strong>
+      to verify entitlement and manage premium features. When you
+      purchase, your anonymous App Store user ID and subscription
+      state are shared with these two services only — we never receive
+      your credit-card number or any other payment information.
+    </p>
+    <ul>
+      <li>Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a></li>
+      <li>RevenueCat: <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a></li>
+    </ul>
+
+
+    <h2 id="en-retention">Data retention &amp; deletion</h2>
+    <p>
+      We operate no server and <strong>retain no user data ourselves — none</strong>.
+      Your on-device data (settings, counter progress, cached prayer times and
+      mosque lists) stays on your phone until you clear the app's data or
+      uninstall it — at which point all of it is deleted immediately.
+      Coordinates sent to the services listed above are used to answer that
+      request only and are not retained by us; each service is governed by its
+      own retention policy. The optional backup to iCloud or Google Drive,
+      manual or automatic (see the Cloud Backup section above), is
+      stored in <em>your own</em> account and remains until you delete it.
+      <strong>Security procedure:</strong> every request that carries your coordinates is transmitted encrypted over HTTPS (encryption in transit) directly to the services listed above — it passes through no intermediary server of ours and is never stored by us.
+    </p>
+
+    <h2 id="en-children">Children's privacy</h2>
+    <p>
+      The app is rated for all ages and does not knowingly collect
+      personal data from children under 13. The app contains no
+      advertising.
+    </p>
+
+    <h2 id="en-rights">Your rights and controls — delete your data</h2>
+    <p>
+      Because all your settings stay on your phone, you are in full
+      control:
+    </p>
+    <ul>
+      <li>Clear app data: delete the app from your Home Screen — iOS
+          removes all of its local data with it.</li>
+      <li>Stop sharing location entirely: Settings → Privacy &amp; Security
+          → Location Services → أذكاري (the app's name on your iPhone).</li>
+      <li>Manage or cancel your subscription: Settings → your name →
+          Subscriptions.</li>
+    </ul>
+
+    <h2 id="en-changes">Updates to this policy</h2>
+    <p>
+      We may update this policy from time to time when the app gains
+      new features or the services it talks to change. Updates will
+      appear on this page; the "Last updated" date at the top of the
+      page is your indicator.
+    </p>
+
+    <h2 id="en-contact">Contact</h2>
+    <p>
+      For any privacy questions, concerns, or requests, contact:
+      <br>
+      <strong>Saud AlWahbi</strong>
+      <br>
+      <a href="mailto:ismartest@outlook.com">ismartest@outlook.com</a>
+    </p>
+  </div>
+</section>
+
+</body>
+</html>

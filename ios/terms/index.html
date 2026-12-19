@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<!--
+  Athkari Premium — Terms of Service (bilingual: AR + EN)
+
+  HOW TO PUBLISH (into the EXISTING athkar-privacy repo):
+    1. Open github.com/core2extrem/athkar-privacy
+    2. "Add file" → "Upload files" → drag the whole "terms" FOLDER
+       (this file must land at: ios/terms/index.html)
+    3. Commit. GitHub Pages refreshes in ~1 minute; the page appears at:
+         https://athkarapp.net/ios/terms/
+
+  HOW TO UPDATE LATER:
+    Edit ios/terms/index.html in the repo (pencil icon, commit) and bump the
+    effective date in BOTH the Arabic and the English sections.
+
+  Source of truth: the app repo's docs/TERMS_OF_SERVICE_{EN,AR}.md
+  (owner-authored 2026-07-11). Styling mirrors the live privacy page.
+-->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شروط الاستخدام — اذكاري بريميوم / Terms of Service — Athkari Premium</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg:        #ffffff;
+      --fg:        #0f172a;
+      --muted:     #475569;
+      --accent:    #0d9488;
+      --border:    #e2e8f0;
+      --alt-row:   #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:      #0f172a;
+        --fg:      #e2e8f0;
+        --muted:   #94a3b8;
+        --accent:  #5eead4;
+        --border:  #1e293b;
+        --alt-row: #111c33;
+      }
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Noto Sans Arabic", "Tahoma", "Helvetica", "Arial",
+                   system-ui, sans-serif;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+    h1 {
+      font-size: 28px;
+      margin: 0 0 6px;
+      color: var(--accent);
+      line-height: 1.3;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 36px 0 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    h2:first-of-type { border-top: none; padding-top: 0; }
+    p { margin: 0 0 12px; }
+    ul { margin: 0 0 12px; padding-inline-start: 22px; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: underline; }
+    .meta {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .toc {
+      background: var(--alt-row);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin: 20px 0 32px;
+      font-size: 14px;
+    }
+    .toc a { display: inline-block; margin-inline-end: 14px; }
+    .lang-switch {
+      display: inline-block;
+      background: var(--alt-row);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--accent);
+      margin-bottom: 28px;
+    }
+    section { scroll-margin-top: 20px; }
+    @media (max-width: 540px) {
+      .wrap { padding: 24px 16px 60px; }
+      h1 { font-size: 24px; }
+      h2 { font-size: 18px; }
+    }
+  </style>
+<link rel="icon" type="image/png" sizes="48x48" href="/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png">
+</head>
+<body>
+
+<!-- ================================================================
+     ARABIC SECTION (default — page opens here)
+     ================================================================ -->
+<section id="ar" dir="rtl" lang="ar">
+  <div class="wrap">
+    <a class="lang-switch" href="#en">English version ↓</a>
+
+    <h1>شروط الاستخدام — اذكاري بريميوم</h1>
+    <p class="meta">تاريخ السريان: ١١ يوليو ٢٠٢٦</p>
+
+    <div class="toc">
+      <strong>المحتويات:</strong>
+      <a href="#ar-what">ما هو التطبيق</a>
+      <a href="#ar-account">لا حاجة لحساب</a>
+      <a href="#ar-purchases">المشتريات</a>
+      <a href="#ar-byok">مفاتيحك (BYOK)</a>
+      <a href="#ar-free2026">«مجاني طوال 2026»</a>
+      <a href="#ar-ai">محتوى الذكاء الاصطناعي</a>
+      <a href="#ar-prayer">المواقيت والقبلة</a>
+      <a href="#ar-use">الاستخدام المقبول</a>
+      <a href="#ar-ip">الملكية الفكرية</a>
+      <a href="#ar-liability">إخلاء المسؤولية</a>
+      <a href="#ar-changes">التعديلات</a>
+      <a href="#ar-contact">التواصل</a>
+    </div>
+
+    <p>
+      مرحباً بك في تطبيق <strong>اذكاري بريميوم</strong> («التطبيق»).
+      بتنزيلك التطبيق أو استخدامك له فأنت توافق على هذه الشروط. نرجو
+      قراءتها — فهي قصيرة وصريحة.
+    </p>
+
+    <h2 id="ar-what">١. ما هو التطبيق</h2>
+    <p>
+      اذكاري بريميوم رفيقٌ إسلامي: عدّاد أذكار وتسبيح، مواقيت الصلاة،
+      اتجاه القبلة، تقويم إسلامي، ومساعد ذكاء اصطناعي اختياري. يقدَّم تطبيق «اذكاري بريميوم: مواقيت الصلاة» (المعرّف:
+      com.saudalwahbi.athkar) على App Store باسم المطوّر
+      <strong>SAUD ALWAHBI</strong> — الكيان القانوني: <strong>ALWAHBI, SAUD
+      MOFAREH A</strong>، الخفجي، المملكة العربية السعودية («نحن»).
+    </p>
+
+    <h2 id="ar-account">٢. لا حاجة لحساب</h2>
+    <p>
+      لا يتطلب التطبيق إنشاء حساب. بياناتك (العدّات، الإنجازات،
+      الإعدادات، سجل المحادثة) تبقى على جهازك. النسخ الاحتياطي الاختياري
+      عبر Google يشمل <strong>سجل المحادثة فقط</strong>. إذا حذفت التطبيق
+      حُذفت البيانات المخزّنة على الجهاز معه.
+    </p>
+
+    <h2 id="ar-purchases">٣. المشتريات والاشتراكات المتجددة تلقائيًا</h2>
+    <p>
+      تُباع الميزات المدفوعة كاشتراكات متجددة تلقائيًا (شهري أو سنوي)
+      أو كشراء لمرة واحدة مدى الحياة، عبر <strong>App Store</strong>.
+    </p>
+    <ul>
+      <li>يُحصَّل الثمن من حساب Apple ID الخاص بك عند تأكيد الشراء.</li>
+      <li>يتجدد الاشتراك تلقائيًا ما لم تلغِه قبل نهاية المدة الحالية
+        بأربعٍ وعشرين ساعةً على الأقل، ويُحصَّل رسم التجديد خلال الساعات
+        الأربع والعشرين الأخيرة من المدة الحالية.</li>
+      <li>تُدير اشتراكاتك أو تلغيها في أي وقت من إعدادات الاشتراكات في
+        حساب App Store؛ ويبقى الاشتراك فعّالًا حتى نهاية مدته المدفوعة.</li>
+      <li>عند شراء اشتراك أثناء فترة تجربة مجانية، يسقط ما تبقّى من
+        الفترة المجانية غير المستخدَمة.</li>
+      <li>الشراء «مدى الحياة» عملية لمرة واحدة — لا تجديد ولا رسوم متكررة.</li>
+      <li>الفوترة والتجديد والإلغاء تديرها Apple وفق شروطها، وتخضع
+        المبالغ المستردَّة لسياسة App Store.</li>
+    </ul>
+
+    <h2 id="ar-byok">٤. مفاتيح الذكاء الاصطناعي الخاصة بك (BYOK)</h2>
+    <p>
+      يعمل المساعد الذكي <strong>بمفاتيح API الخاصة بك</strong> (مثل
+      OpenAI وAnthropic وxAI وDeepSeek وGoogle):
+    </p>
+    <ul>
+      <li>تُخزَّن مفاتيحك <strong>على جهازك</strong> وتُستخدم فقط
+          للاتصال بالمزوِّد الذي اخترته.</li>
+      <li>الاستهلاك <strong>يفوتره ذلك المزوِّد عليك مباشرة</strong> وفق
+          شروطه وأسعاره. لسنا طرفاً في تلك العلاقة، ولا نتحمّل مسؤولية
+          رسوم المزوِّد أو حصصه أو انقطاعاته أو تغيّر سياساته.</li>
+      <li>حافظ على سرية مفاتيحك؛ ويمكنك حذفها من التطبيق في أي وقت.</li>
+    </ul>
+
+    <h2 id="ar-free2026">٥. الميزات الموسومة «مجاني طوال 2026»</h2>
+    <p>
+      بعض الميزات (مثل البحث العميق المزدوج Dual-Fusion) موسومة بأنها
+      <strong>مجانية طوال 2026</strong>، ونعتزم نقلها لاحقاً إلى نظام
+      نقاط (Credits). قد تتغيّر أسعار الميزات المدفوعة المستقبلية
+      وتوافرها؛ وما سبق أن اشتريته يبقى خاضعاً لقواعد App Store.
+    </p>
+
+    <h2 id="ar-ai">٦. محتوى الذكاء الاصطناعي — مهم</h2>
+    <p>
+      الإجابات والتقارير والمستندات التي ينتجها المساعد تولّدها نماذج
+      ذكاء اصطناعي تابعة لجهات خارجية، وقد تكون <strong>خاطئة أو ناقصة
+      أو غير محدَّثة</strong>، وهي <strong>ليست</strong> فتوى شرعية ولا
+      استشارة قانونية أو طبية أو مالية. تحقَّق من الأمور المهمة لدى أهل
+      الاختصاص.
+    </p>
+
+    <h2 id="ar-prayer">٧. مواقيت الصلاة والقبلة</h2>
+    <p>
+      مواقيت الصلاة واتجاه القبلة والبيانات الفلكية <strong>حسابات
+      تقديرية</strong>. تختلف طرق الحساب وقد تتفاوت دقة حساسات الجهاز.
+      للتوقيت المرتبط بالعبادة، تحقَّق من مسجدك أو الجهة المحلية
+      المعتمدة.
+    </p>
+    <p>
+      <strong>الموقع.</strong> لخدمة هذه الميزات يستخدم التطبيق موقع جهازك:
+      يحسب مواقيت الصلاة لمدينتك، ويوجّه بوصلة القبلة، ويجد المساجد والأماكن
+      القريبة عند طلبك، ويكتشف السفر لأدعية المسافر، ويجيب أسئلة المساعد
+      الذكي المرتبطة بالموقع. وتُرسل إحداثياتك فقط إلى الخدمات التي تجيب كل
+      طلب — مذكورةً كاملةً هنا:
+    </p>
+    <ul>
+      <li><strong>AlAdhan</strong> (api.aladhan.com) — مواقيت الصلاة لإحداثياتك</li>
+      <li><strong>BigDataCloud</strong> — تحويل الإحداثيات إلى اسم مدينة/دولة</li>
+      <li><strong>TomTom Search</strong> — البحث عن المساجد القريبة (أساسي)</li>
+      <li><strong>OpenStreetMap Overpass وNominatim</strong> — البحث عن المساجد (احتياطي)</li>
+      <li><strong>Masjid Near Me</strong> — البحث عن المساجد (احتياطي ثالث)</li>
+      <li><strong>Google (الأماكن، المسارات، الخرائط)</strong> — الإحداثيات (ومسارك عند طلب أماكن «في طريقي») لبحث المساعد الذكي وفتح الاتجاهات</li>
+      <li><strong>مزوّد المساعد الذكي الذي تختاره</strong> — DeepSeek أو Anthropic (Claude) أو OpenAI أو xAI (Grok): ما دام التطبيق يحمل تحديدًا للموقع، يُرفق اسم مدينتك وإحداثياتك التقريبية (بأربع منازل عشرية ≈ ١١ مترًا) بسياق المحادثة في كل رسالة ترسلها للمساعد، مع سؤالك — إلى المزوّد الواحد الذي يجيبك (وبمفتاحك أنت عند استخدام BYOK)</li>
+    </ul>
+    <p>
+      لا يملك المطوّر أي خادم، ولا يجمع موقعك أو يخزّنه أو يبيعه أبدًا. وإن
+      فعّلت إشعارات الصلاة عالية الدقة فسيُحدَّث موقعك في الخلفية — حتى مع
+      إغلاق التطبيق أو عدم استخدامه — لغرضٍ وحيد هو بقاء تنبيهات الصلاة
+      دقيقة أثناء تنقلك؛ وفي الخلفية تُرسل إحداثياتك إلى AlAdhan فقط (لتحديث
+      جدول الصلاة)، وإيقاف الخيار يوقف ذلك كله. أما بوصلة القبلة واكتشاف
+      السفر فيُحسبان على جهازك بالكامل — وهذه البيانات لا تغادر هاتفك أبدًا.
+      لا يُطلب الموقع إلا بعد إفصاحٍ داخل التطبيق، وإن سحبت الإذن من إعدادات
+      جهازك ظهر الإفصاح مجددًا قبل أي طلبٍ جديد. التفاصيل الكاملة في
+      <a href="/privacy/ios/">سياسة الخصوصية</a>.
+    </p>
+
+    <h2 id="ar-use">٨. الاستخدام المقبول</h2>
+    <p>
+      لا تسئ استخدام التطبيق: لا استخدام مخالفاً للقانون، ولا محاولات
+      لاختراقه أو إعادة بيعه أو انتحال صفته، ولا استخدام ميزات الذكاء
+      الاصطناعي لإنتاج محتوى ضار أو غير مشروع. كما تطبِّق جهاتُ الذكاء
+      الاصطناعي الخارجية سياساتِ استخدامها الخاصة على الطلبات التي تتم
+      بمفاتيحك.
+    </p>
+
+    <h2 id="ar-ip">٩. الملكية الفكرية</h2>
+    <p>
+      يبقى التطبيق وتصاميمه ومحتواه (باستثناء بياناتك ومخرجات الذكاء
+      الاصطناعي المولَّدة لك) ملكاً لنا. تحصل على ترخيص شخصي غير قابل
+      للنقل لاستخدام التطبيق على أجهزتك.
+    </p>
+
+    <h2 id="ar-liability">١٠. إخلاء المسؤولية</h2>
+    <p>
+      يقدَّم التطبيق <strong>«كما هو»</strong>. وإلى الحد الأقصى الذي
+      يسمح به القانون، نُخلي مسؤوليتنا عن الضمانات وعن الأضرار غير
+      المباشرة أو التبعية، وعن فوات الصلوات أو المواقيت، وعن تكاليف
+      المزوِّدين، وعن أي خسائر ناتجة عن محتوى مولَّد بالذكاء الاصطناعي.
+      ولا شيء في هذه الشروط ينتقص من الحقوق التي يمنحك إياها القانون.
+    </p>
+
+    <h2 id="ar-changes">١١. التعديلات</h2>
+    <p>
+      قد نحدِّث هذه الشروط؛ وعندها يتغيّر تاريخ السريان أعلاه، ويُعد
+      استمرارك في الاستخدام قبولاً بها. وسيُشار إلى التغييرات الجوهرية
+      داخل التطبيق أو في صفحته بالمتجر.
+    </p>
+
+    <h2 id="ar-contact">١٢. التواصل</h2>
+    <p>
+      للأسئلة والملاحظات:
+      <br>
+      <a href="mailto:ismartest@outlook.com">ismartest@outlook.com</a>
+    </p>
+
+    <p>
+      راجع أيضاً
+      <a href="https://athkarapp.net/privacy/ios/">سياسة الخصوصية</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ================================================================
+     ENGLISH SECTION
+     ================================================================ -->
+<section id="en" dir="ltr" lang="en">
+  <div class="wrap">
+    <a class="lang-switch" href="#ar">النسخة العربية ↑</a>
+
+    <h1>Terms of Service — Athkari Premium</h1>
+    <p class="meta">Effective date: July 11, 2026</p>
+
+    <div class="toc">
+      <strong>Contents:</strong>
+      <a href="#en-what">What the App is</a>
+      <a href="#en-account">No account needed</a>
+      <a href="#en-purchases">Purchases</a>
+      <a href="#en-byok">Your keys (BYOK)</a>
+      <a href="#en-free2026">"Free through 2026"</a>
+      <a href="#en-ai">AI content</a>
+      <a href="#en-prayer">Prayer times &amp; qibla</a>
+      <a href="#en-use">Acceptable use</a>
+      <a href="#en-ip">Intellectual property</a>
+      <a href="#en-liability">Disclaimers &amp; liability</a>
+      <a href="#en-changes">Changes</a>
+      <a href="#en-contact">Contact</a>
+    </div>
+
+    <p>
+      Welcome to <strong>Athkari Premium</strong> ("the App"). By
+      downloading or using the App you agree to these terms. Please read
+      them — they're short and honest.
+    </p>
+
+    <h2 id="en-what">1. What the App is</h2>
+    <p>
+      Athkari Premium is an Islamic companion app: athkar and dhikr
+      counting, prayer times, qibla direction, an Islamic calendar, and
+      an optional AI assistant. "Athkari Premium: Prayer Times" (package id:
+      com.saudalwahbi.athkar) is published on the Apple App Store under the
+      developer name <strong>SAUD ALWAHBI</strong> — legal entity:
+      <strong>ALWAHBI, SAUD MOFAREH A</strong>, Khafji, Saudi Arabia
+      ("we", "us").
+    </p>
+
+    <h2 id="en-account">2. No account needed</h2>
+    <p>
+      The App does not require an account. Your data (counts, streaks,
+      settings, chat history) lives on your device. An optional Google
+      backup covers <strong>chat history only</strong>. If you delete
+      the App, on-device data is removed with it.
+    </p>
+
+    <h2 id="en-purchases">3. Purchases &amp; auto-renewable subscriptions</h2>
+    <p>
+      Premium features are sold as auto-renewable subscriptions (monthly or
+      yearly) or as a one-time lifetime purchase, through the
+      <strong>Apple App Store</strong>.
+    </p>
+    <ul>
+      <li>Payment is charged to your Apple ID account at confirmation of
+        purchase.</li>
+      <li>Subscriptions renew automatically unless cancelled at least 24
+        hours before the end of the current period; the renewal is charged
+        within 24 hours prior to the end of the current period.</li>
+      <li>Manage or cancel anytime in your App Store account's subscription
+        settings; the subscription stays active until the end of the paid
+        period.</li>
+      <li>Any unused portion of a free trial is forfeited when you purchase
+        a subscription.</li>
+      <li>The lifetime option is a one-time purchase — no renewal, no
+        recurring charges.</li>
+      <li>Billing, renewal, and cancellation are handled by Apple under
+        Apple's terms; refunds follow Apple's App Store policy.</li>
+    </ul>
+
+    <h2 id="en-byok">4. Bring-your-own-key AI (BYOK)</h2>
+    <p>
+      The AI assistant runs on <strong>your own API keys</strong> (for
+      example OpenAI, Anthropic, xAI, DeepSeek, Google):
+    </p>
+    <ul>
+      <li>Your keys are stored <strong>on your device</strong> and used
+          only to call the provider you chose.</li>
+      <li>Usage is billed <strong>by that provider to you</strong>,
+          under that provider's own terms and prices. We are not a party
+          to that relationship and are not responsible for provider
+          charges, quotas, outages, or policy changes.</li>
+      <li>Keep your keys safe; you can remove them in the App at any
+          time.</li>
+    </ul>
+
+    <h2 id="en-free2026">5. Features marked "Free through 2026"</h2>
+    <p>
+      Some features (for example Dual-Fusion Deep Search) are marked
+      <strong>free through 2026</strong>. We intend to move them to a
+      credits system later. Prices and availability of future paid
+      features may change; anything you already purchased stays governed
+      by Apple's App Store rules.
+    </p>
+
+    <h2 id="en-ai">6. AI content — important</h2>
+    <p>
+      Answers, reports, and documents produced by the AI assistant are
+      generated by third-party AI models. They <strong>may be wrong,
+      incomplete, or outdated</strong>, and they are <strong>not</strong>
+      religious rulings (fatwa), legal, medical, or financial advice.
+      Verify important matters with qualified people.
+    </p>
+
+    <h2 id="en-prayer">7. Prayer times &amp; qibla</h2>
+    <p>
+      Prayer times, qibla direction, and astronomical data are
+      <strong>computed estimates</strong>. Calculation methods vary and
+      device sensors can be imprecise. For worship-critical timing,
+      verify with your local mosque or authority.
+    </p>
+    <p>
+      <strong>Location.</strong> To serve these features, the app uses your
+      device location: it computes prayer times for your city, points the
+      qibla compass, finds nearby mosques and places when you ask, detects
+      travel for the traveler's duas, and answers location-aware questions
+      you put to the AI assistant. Your coordinates are sent only to the
+      services that answer each request — completely listed here:
+    </p>
+    <ul>
+      <li><strong>AlAdhan</strong> (api.aladhan.com) — prayer times for your coordinates</li>
+      <li><strong>BigDataCloud</strong> — turning coordinates into a city/country name</li>
+      <li><strong>TomTom Search</strong> — nearby-mosque search (primary)</li>
+      <li><strong>OpenStreetMap Overpass &amp; Nominatim</strong> — mosque search (fallback)</li>
+      <li><strong>Masjid Near Me</strong> — mosque search (tertiary fallback)</li>
+      <li><strong>Google (Places, Routes, Maps)</strong> — coordinates (and, when you ask for places "on my way", your route) for the AI assistant's nearby-places and along-route search, and for opening driving directions</li>
+      <li><strong>Your chosen AI assistant provider</strong> — DeepSeek, Anthropic (Claude), OpenAI, or xAI (Grok): while the app holds a location fix, your city name and approximate coordinates (4-decimal, ≈11&nbsp;m) ride the assistant's conversation context on every message you send it, together with your question — to the one provider answering you (under your own key when you use BYOK)</li>
+    </ul>
+    <p>
+      The developer operates no server and never collects, stores, or sells
+      your location. If you enable High-Fidelity prayer notifications, the
+      app additionally keeps your location updated in the background — even
+      when the app is closed or not in use — solely so prayer alerts stay
+      accurate while you move; in the background your coordinates are sent
+      only to AlAdhan (to refresh the prayer schedule), and turning the
+      toggle off stops all of it. The qibla compass and travel detection are
+      computed entirely on your device — that data never leaves your phone.
+      Location is requested only after an in-app disclosure, and if you
+      revoke the permission from your device settings, that disclosure
+      appears again before any new request. Full details:
+      <a href="/privacy/ios/">the Privacy Policy</a>.
+    </p>
+
+    <h2 id="en-use">8. Acceptable use</h2>
+    <p>
+      Don't misuse the App: no unlawful use, no attempts to break,
+      resell, or misrepresent it, and no use of the AI features to
+      produce harmful or unlawful content. Third-party AI providers also
+      apply their own usage policies to calls made with your keys.
+    </p>
+
+    <h2 id="en-ip">9. Intellectual property</h2>
+    <p>
+      The App, its designs, and its content (excluding your own data and
+      AI outputs generated for you) remain ours. You get a personal,
+      non-transferable license to use the App on your devices.
+    </p>
+
+    <h2 id="en-liability">10. Disclaimers &amp; liability</h2>
+    <p>
+      The App is provided <strong>"as is"</strong>. To the maximum
+      extent permitted by law, we disclaim warranties and are not liable
+      for indirect or consequential damages, missed prayers or timings,
+      provider costs, or losses arising from AI-generated content.
+      Nothing in these terms limits rights that applicable law gives
+      you.
+    </p>
+
+    <h2 id="en-changes">11. Changes</h2>
+    <p>
+      We may update these terms; the effective date above will change
+      and continued use means acceptance. Material changes will be noted
+      in the App or its store listing.
+    </p>
+
+    <h2 id="en-contact">12. Contact</h2>
+    <p>
+      Questions or concerns:
+      <br>
+      <a href="mailto:ismartest@outlook.com">ismartest@outlook.com</a>
+    </p>
+
+    <p>
+      See also our
+      <a href="https://athkarapp.net/privacy/ios/">Privacy Policy</a>.
+    </p>
+  </div>
+</section>
+
+</body>
+</html>
